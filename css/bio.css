@@ -1,0 +1,50 @@
+/* Bio Section Styles */
+
+/* Bio Highlight */
+.bio-highlight {
+  font-size: 38px;
+  font-family: 'Amatic SC', cursive;
+  text-transform: capitalize;
+  text-align: center;
+  color: white;
+  background: rgba(0, 197, 215, 0.75);
+  border-radius: 15px;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+/* Bio Blurb */
+.blurb-small-desd {
+  font-size: 1.7rem;
+  line-height: 1.7;
+  color: white;
+  margin-bottom: 18px;
+  font-family: 'Raleway', Arial, sans-serif;
+  font-weight: 400;
+  text-transform: none;
+}
+
+@media (max-width: 600px) {
+  .blurb-small-desd {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+}
+
+/* Music Links */
+.music-links {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .music-links {
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-bottom: 30px !important;
+  }
+} 

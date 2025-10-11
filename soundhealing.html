@@ -5,7 +5,9 @@
   <title>Eric's House of Harmony</title>
   <meta name="description" content="">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+  
+
 
   <meta property="og:title" content="Eric's House of Harmony" />
   <meta property="og:type" content="website" />
@@ -30,6 +32,14 @@
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/sound-healing.css">
+  <link rel="stylesheet" href="css/mobile-menu.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/bio.css">
+  <link rel="stylesheet" href="css/slider.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/booking.css">
+  <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +47,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Bilbo&family=Comforter&family=Comforter+Brush&family=Permanent+Marker&family=Raleway:wght@100;700&family=Sedgwick+Ave&display=swap" rel="stylesheet">
 
   <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet" />
+  
+  <!-- CSS styles moved to external files: responsive.css, bio.css, mobile-menu.css -->
 </head>
 <body class="dark-load">
 <header class="main-header" id="header">
@@ -47,12 +59,12 @@
     <!-- Navigation Menu -->
     <nav class="navigation-menu" id="navigation-menu">
       <ul>
-        <li><a href="https://www.ericshouseofharmony.com/soundhealing">Home</a></li>
+        <li><a href="https://www.ericshouseofharmony.com">Home</a></li>
         <li>
           <a href="#">Albums <span class="dropdown-arrow"></span></a>
           <ul class="dropdown">
-            <li><a href="#rock_album" class="scroll-link">Album - All Over the Place</a></li>
-            <li><a href="#healing_album" class="scroll-link">Album - Good as Gold</a></li>
+            <li><a href="https://www.ericshouseofharmony.com/#rock_album">Album - All Over the Place</a></li>
+            <li><a href="https://www.ericshouseofharmony.com/#healing_album">Album - Good as Gold</a></li>
           </ul>
         </li>
         <li><a href="https://www.ericshouseofharmony.com">Rock Music</a></li>
@@ -60,59 +72,97 @@
       </ul>
     </nav>
 
-    <!-- Hamburger Menu -->
-    <div class="hamburger-menu" id="hamburger-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
+    <!-- Hamburger Menu - Removed to avoid conflict with mobile overlay menu -->
   </div>
 </header>
 
+<!-- Hamburger Button (mobile only) -->
+<button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open menu">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- Mobile Overlay Menu -->
+<nav class="mobile-overlay-menu" id="mobile-overlay-menu" aria-label="Mobile menu">
+  <ul>
+    <li><a href="https://www.ericshouseofharmony.com">Home</a></li>
+    <li>
+      <a href="#">Albums</a>
+      <ul>
+        <li><a href="https://www.ericshouseofharmony.com/#rock_album">Album - All Over the Place</a></li>
+        <li><a href="https://www.ericshouseofharmony.com/#healing_album">Album - Good as Gold</a></li>
+      </ul>
+    </li>
+    <li><a href="https://www.ericshouseofharmony.com">Rock Music</a></li>
+    <li><a href="#connect" class="scroll-link">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- Mobile menu styles moved to mobile-menu.css -->
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  var mobileMenu = document.getElementById('mobile-overlay-menu');
+  var menuList = mobileMenu.querySelector('ul');
+
+  if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', function() {
+      mobileMenu.classList.add('active');
+    });
+    // Close menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.remove('active');
+      });
+    });
+    // Close menu when clicking anywhere on the overlay except the menu content
+    mobileMenu.addEventListener('click', function(e) {
+      if (e.target === mobileMenu) {
+        mobileMenu.classList.remove('active');
+      }
+    });
+    // Prevent clicks inside the menu list from closing the menu
+    menuList.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  }
+});
+</script>
+
 <!-- Start slider section-->
-<div class="slider" id="top" style="margin-top: 80px; padding: 40px 0; background-color: rgba(255, 255, 255, 0.9);">
-  <div id="preloader">
-    <div id="status"></div>
-  </div>
+<div class="slider" id="top">
+  <div class="slider-inner">
+    <div id="preloader">
+      <div id="status"></div>
+    </div>
 
-  <div class="full-slider intro">
-    <div class="slide bg-white-section full-vh" style="position: relative; top: 0; padding: 20px;">
-      <div class="container-slide vertical-align left small-text">
-        <div class="flex-top-section" style="display: flex; width: 100%; flex-wrap: nowrap; justify-content: center; align-items: stretch; gap: 40px; padding: 40px 60px; min-height: 350px; box-sizing: border-box;">
-          <div class="flex-left" style="flex: 0 1 70%; min-width: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-            <a href="https://ericshouseofharmony.com/videos/sound_healing_intro.mp4">
-              <img src="img/video-cover2_800.jpg" style="width:100%; max-width: 700px; margin-bottom: 30px;">
-            </a>
-            <div class="container">
-
-            <div class="row margin-btm-15 top-section">
-
+    <div class="full-slider intro">
+      <div class="slide bg-white-section full-vh">
+        <div class="container-slide vertical-align left small-text">
+          <div class="flex-top-section">
+            <div class="flex-left">
+              <a href="https://ericshouseofharmony.com/videos/sound_healing_intro.mp4">
+                <img src="img/video-cover2_800.jpg" alt="Sound Healing Introduction Video">
+              </a>
             </div>
-          </div>
-          </div>
-             <div class="our-clients">
-              <div class="healing-static-row">
-                <img src="img/ericfull_185.jpg" alt="Eric full portrait" />
-                <img src="img/forks1_185.jpg" alt="Tuning forks" />
-                <img src="img/erictingsha_185.jpg" alt="Eric with tingsha" />
-                <img src="img/ericbowl2_185.jpg" alt="Eric with second bowl" />
-                <img src="img/Pagosa_185.jpg" alt="Pagosa landscape" />
+               <div class="our-clients">
+                <div class="healing-static-row">
+                  <img src="img/ericfull_185.jpg" alt="Eric full portrait" />
+                  <img src="img/forks1_185.jpg" alt="Tuning forks" />
+                  <img src="img/erictingsha_185.jpg" alt="Eric with tingsha" />
+                  <img src="img/ericbowl2_185.jpg" alt="Eric with second bowl" />
+                  <img src="img/Pagosa_185.jpg" alt="Pagosa landscape" />
+                </div>
               </div>
-            </div>
-          <div class="flex-right" style="flex: 0 1 30%; min-width: 200px; display: flex; align-items: center; justify-content: center; text-align: left;">
-            <div class="description-slide" style="width: 100%;">
-              <div class="heading-title center" style="text-align: left;">
-                <div class="small-desd" style="line-height: 26pt; color: rgb(0, 51, 102); font-size: 38px; font-family: 'Amatic SC', cursive; text-transform:capitalize; text-align: center;">"The way in which man<br/>can find his own place<br>is to tune his instrument to the keynote of the chord of which he belongs."<br><br>- Hazrat Inyat Kahn</div>
+            <div class="flex-right">
+              <div class="description-slide">
+                <div class="heading-title center">
+                  <div class="small-desd">"The way in which man<br/>can find his own place<br>is to tune his instrument to the keynote of the chord of which he belongs."<br><br>- Hazrat Inyat Kahn</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <style>
-          @media (max-width: 900px) {
-            .flex-top-section { flex-direction: column !important; padding-left: 10px !important; padding-right: 10px !important; }
-            .flex-left, .flex-right { max-width: 100% !important; flex-basis: 100% !important; }
-          }
-        </style>
       </div>
     </div>
   </div>
@@ -121,17 +171,17 @@
 <!-- KILROY original video -->
 <a class="player" id="bgndVideo" data-property="{videoURL:'https://youtu.be/xLHVkY2UO4A',containment:'body', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, mute:true, quality:'default'}"></a>
         <!-- New Bio Section styled like index.html -->
-        <section class="section-how-we-work" style="padding-top: 0px; padding-bottom: 10px; background-color: rgba(255, 255, 255, 1.0);"  id="about">
+        <section class="section-how-we-work" id="about">
           
         </section>
 
 <!--Section trigger-->
-<section class="section-trigger" style="background-color: rgba(0,197,215, 0.75); padding-top: 0px; padding-bottom: 0px;" id="healing">
+<section class="section-trigger" id="healing">
   <div class="container">
     <div class="row">
-      <div class="heading-title center" style="padding: 10px 10px 10px 10px">
-        <div class="small-desd" style="color: white; font-size: 38px; font-family: 'Amatic SC', cursive; text-transform:capitalize;">
-          <span style="color: white; font-family: 'Amatic SC', cursive; text-transform:capitalize;">
+      <div class="heading-title center">
+        <div class="small-desd">
+          <span>
             "Our voice is the sound of the breath. Our breath is the sound of the soul."
           </span> -Hazrat Inyat Khan
           <br><br>
@@ -142,72 +192,62 @@
   </div>
 </section>
 
-<section class="section-two" style="background-color:white;" id="bookings">
+<section id="bookings">
   <!-- Header Section - Moved to top -->
   <div class="container">
-    <div class="row pad-btm-20" style="background-color: rgba(0,197,215, 0.2);margin-bottom: 25px;">
+    <div class="row pad-btm-20 services-header">
       <div class="col-md-12">
         <div class="heading-title center">
-          <h2 style="font-size: 28px; color: #333; text-align: center; font-family: 'Raleway', sans-serif; font-weight: 700; margin-bottom: 10px;">
-            Experience the <span style="color: #00c5d7;">Healing Sounds</span>
+          <h2>
+            Experience the <span>Healing Sounds</span>
           </h2>
-          <p style="font-size: 18px; color: #666; text-align: center; margin-bottom: 0;">
+          <p>
             Discover the transformative power of sound healing with Eric Paul Levy.
           </p><br>
-          <p style="font-size: 18px; color: #666; text-align: center; margin-bottom: 0;">Working with clients global virtually or locally in person at: <a href="https://maps.app.goo.gl/kTn3AgA7pSqWA3weA?g_st=i&utm_campaign=ac-im">Nameste for Life</a> in Middletown, DE</p>
+          <p>Working with clients global virtually or locally in person at: <a href="https://maps.app.goo.gl/kTn3AgA7pSqWA3weA?g_st=i&utm_campaign=ac-im">Nameste for Life</a> in Middletown, DE</p>
         </div>
       </div>
     </div>
   </div>
 
-    <!-- Additional Services Header -->
-  <div class="additional-services-flex" style="display: flex; align-items: center; justify-content: center; border-radius: 10px; margin-bottom: 20px; padding: 24px 16px; gap: 32px; flex-wrap: wrap;">
-    <div style="flex: 1 1 320px; min-width: 220px; max-width: 600px; text-align: center;">
-      <div class="heading-title small-heading center">
-        <h7 style="font-size: 18px;"><b>In addition to the services below,</b><br>Eric provides a wide range of supplementary activities and experiences, such as songwriting, rhythm exploration, music listening, live music yoga, weekend workshops, and more!<br><br>All offerings available in 60, 90, and 120 minutes.</h7>
-      </div>
-    </div>
-  </div>
-  <style>
-    @media (max-width: 700px) {
-      .additional-services-flex {
-        flex-direction: column !important;
-        gap: 16px !important;
-        padding: 16px 4px !important;
-      }
-    }
-  </style>
-
   <!-- Services Cards -->
-  <div class="container">
-    <div class="services-cards-harmony">
-      <!-- Loading State -->
+  <div class="services-cards-harmony">
+    <!-- Loading State -->
     <div id="services-loading" class="services-loading">
       <div class="loading-spinner"></div>
       <p>Loading services...</p>
     </div>
 
     <!-- Error State -->
-    <div id="services-error" class="services-error" style="display: none;">
+    <div id="services-error" class="services-error">
       <p>Unable to load services. Please check back later.</p>
     </div>
 
     <!-- Dynamic Services Cards -->
-    <div id="services-cards-container" class="services-cards-harmony" style="display: none;">
+    <div id="services-cards-container" class="services-cards-harmony services-cards-container">
       <!-- Cards will be dynamically inserted here -->
     </div>
   </div>
 
+
+  <!-- Additional Services Header -->
+  <div class="additional-services-flex">
+    <div>
+      <div class="heading-title small-heading center">
+        <div><b>In addition to the services above,</b><br>Eric provides a wide range of supplementary activities and experiences, such as songwriting, rhythm exploration, music listening, live music yoga, weekend workshops, and more!</div>
+      </div>
+    </div>
   </div>
+
 </section>
 
 <!--Section services-->
-<section class="services-section" style="background-color: rgba(255,255,255,1.0); padding-top: 0px;">
-  <div class="container">
+<section class="services-section">
+  <div class="effects-container">
 
 
     <!-- Verified Effects Section -->
-    <div class="verified-effects-section" style="padding-top:0px">
+    <div class="verified-effects-section">
       <div class="row">
         <div class="col-md-12">
           <h1 class="verified-effects-title">Verified Effects of Sound Energy Healing</h1>
@@ -271,156 +311,173 @@
   </div>
 </section>
 
-<section class="section-bio" style="z-index: 0; padding-top: 0px; padding-bottom: 0px;">
-  <div class="into-slider" style="background-color:rgba(0, 51, 102, 0.75);" id="into">
+<section class="section-bio">
+  <div class="into-slider" id="into">
     <div class="container-fluid">
+      
+                      <!-- Professional Bio Header -->
+      <div class="row">
+            <div class="banner-title center">
+              <div class="banner-title">
+                Eric works with people of all ages and backgrounds
+              </div>
+            </div>
+          </div>
 
-      <!--Section trigger-->
-      <div class="row" style="margin:25px;">
-        <div class="heading-title center" style="padding: 10px 10px 10px 10px; margin: 25px;">
-          <div class="blurb-small-desd"><span style="color: white; font-family: 'Amatic SC', cursive; text-transform:capitalize; font-size: 38px; background: rgba(0, 197, 215, 0.75); border-radius: 15px; padding: 30px;">Eric works with people of all ages and backgrounds</span></div>
-        </div>
+      <!-- Main Bio Content -->
+      <div class="row">
+        <div class="bio-content">
+          
+          <!-- Introduction Paragraphs -->
+          <div class="bio-intro">
+            <div class="bio-card">
+              <p class="plain-text">
+                Eric specializes in working with individuals of diverse backgrounds and age groups who may be grappling with various physical, mental, and emotional stresses. By leveraging the power of sound and music, Eric facilitates the restoration of inner harmony and rhythm, leading to enhanced well-being and improved overall health.
+              </p>
+            </div>
+            
+            <div class="bio-card">
+              <p class="plain-text">
+                Eric is also a member of the Medical Sound Association, an organization that collaborates with medical professionals, scientists, therapists, sound healers, and others to develop and standardize Sound Therapy treatments for implementation in hospitals and clinics worldwide. His expertise lies in creating effective, safe, and affordable medical sound and vibration treatments, free from any negative side effects.
+              </p>
+            </div>
+            
+            <div class="bio-card">
+              <p class="plain-text">
+                Employing the induction of sound waves directly into the body, coupled with calming ambient tones, Eric delivers a compelling and impactful form of therapy. Clients frequently report experiencing a range of benefits, including entering a meditative state and attaining deep relaxation.
+              </p>
+            </div>
+          </div>
 
-        <div class="blurb-small-desd">Eric specializes in working with individuals of diverse backgrounds and age groups who may be grappling with various physical, mental, and emotional stresses.  By leveraging the power of sound and music, Eric facilitates the restoration of inner harmony and rhythm, leading to enhanced well-being and improved overall health.</div>
-
-        <div class="blurb-small-desd">Eric is also a member of the Medical Sound Association, an organization that collaborates with medical professionals, scientists, therapists, sound healers, and others to develop and standardize Sound Therapy treatments for implementation in hospitals and clinics worldwide. His expertise lies in creating effective, safe, and affordable medical sound and vibration treatments, free from any negative side effects.</div>
-
-        <div class="blurb-small-desd">Employing the induction of sound waves directly into the body, coupled with calming ambient tones, Eric delivers a compelling and impactful form of therapy. Clients frequently report experiencing a range of benefits, including entering a meditative state and attaining deep relaxation.</div>
-      </div>
-  
-      <div class="row" style="margin: 25px 0 0 0;">
-        <div class="flex-cert-bio" style="display: flex; gap: 32px; justify-content: center; align-items: stretch; margin: 25px auto 0 auto; max-width: 1100px; margin-bottom: 0;">
-          <!-- Left Column - Professional Certifications -->
-          <div style="flex: 1; min-width: 280px; max-width: 500px; display: flex; align-items: center;">
-            <div class="about-card" style="text-align: center; width: 100%;">
-              <div class="card-icon"></div>
-              <div class="card-content">
-                <h3>Professional Certifications</h3>
+          <!-- Certifications and Bio Cards -->
+          <div class="flex-cert-bio">
+            
+            <!-- Left Column - Professional Certifications -->
+            <div>
+              <div class="cert-card">
+                <h3>
+                  Professional Certifications
+                </h3>
                 <div class="certifications-list">
-                  <div class="cert-item">✓ Certified by the American Association of Drugless Practitioners</div>
-                  <div class="cert-item">✓ Member of the Medical Sound Association</div>
-                  <div class="cert-item">✓ Member and Certified by the Sound Healers Association</div>
-                  <div class="cert-item">✓ Certified Usui Method Reiki Level 2</div>
-                  <div class="cert-item">✓ Certified Health Coach by the Institute for Integrative Nutrition</div>
-                  <div class="cert-item">✓ Yoga 200hr Certification through Open Sky Yoga</div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Certified by the American Association of Drugless Practitioners</span>
+                  </div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Member of the Medical Sound Association</span>
+                  </div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Member and Certified by the Sound Healers Association</span>
+                  </div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Certified Usui Method Reiki Level 2</span>
+                  </div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Certified Health Coach by the Institute for Integrative Nutrition</span>
+                  </div>
+                  <div class="cert-item">
+                    <span>✓</span>
+                    <span>Yoga 200hr Certification through Open Sky Yoga</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <!-- Right Column - Bio Text -->
-          <div style="flex: 1; min-width: 280px; max-width: 500px; display: flex; align-items: center;">
-            <div class="text-section" style="background-color: rgba(0, 51, 102, 0.85); color: white; padding: 24px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); width: 100%;">
-              <div class="bio">
-                <p class="plain-text">Eric's transformative journey immerses you in the very essence of music, blending his expertise in music performance spanning over four decades with twenty years of natural healing methods. His distinctive approach to healing sounds creates an extraordinary fusion, making you <i>one with the music itself.</i></p>
-                <div class="read-bio" style="margin-top: 22px;">
-                  <a href="https://www.ericshouseofharmony.com/about.html" class="btn accent-br-btn large-btn smooth-scroll" style="color: #fff; text-decoration: underline;">Read Full Bio Here</a>
+            
+            <!-- Right Column - Bio Text -->
+            <div>
+              <div class="bio-card-main">
+                <div class="bio-text">
+                  <h3>
+                    About Eric
+                  </h3>
+                  <p class="plain-text">
+                    Eric's transformative journey immerses you in the very essence of music, blending his expertise in music performance spanning over four decades with twenty years of natural healing methods. His distinctive approach to healing sounds creates an extraordinary fusion, making you <em>one with the music itself.</em>
+                  </p>
+                </div>
+                <div class="read-bio">
+                  <a href="https://www.ericshouseofharmony.com/about.html" class="btn accent-br-btn large-btn smooth-scroll">
+                    Read Full Bio Here
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <style>
-          @media (max-width: 900px) {
-            .flex-cert-bio {
-              flex-direction: column !important;
-              gap: 20px !important;
-            }
-          }
-        </style>
       </div>
     </div>
   </div>
 </section>
+
+<!-- Bio section styles moved to sound-healing.css -->
+<!-- Album card styles moved to album.css -->
 
 <!--Section our skills -->
-<section class="section-album" style="background-color: rgba(250, 250, 250, 0.9); padding: 0 0 60px 0; margin-top: 0;" id="healing_album">
-  <style>
-    .section-album, .album-container, .section-album .heading-title {
-      margin-top: 0 !important;
-      padding-top: 0 !important;
-    }
-    .flex-cert-bio {
-      margin-bottom: 0 !important;
-    }
-  </style>
-  <div class="container">
-    <div class="album-container">
-      <div class="heading-title small-heading center">
-        
-        <div class="album-info">
-          <h2 style="font-size: 2.2rem; color: #2c3e50; margin-bottom: 30px; text-align: center;">Album - Good as Gold</h2>
-          
-          <!-- Music Platform Links -->
-          <div class="music-links" style="display: flex; justify-content: center; gap: 20px; margin-bottom: 40px;">
-            <a href="https://music.apple.com/us/album/good-as-gold/1581055861?uo=4&app=music&at=1001lry3&ct=dashboard" style="transition: transform 0.3s ease;">
-              <img class="music-link" src="img/applemusic.png" loading="lazy" alt="Apple Music" style="width: 120px; height: auto;">
-            </a>
-            <a href="https://open.spotify.com/album/3EqDTK6P1RwrbA6vAWBPNU" style="transition: transform 0.3s ease;">
-              <img class="music-link" src="img/spotify.png" loading="lazy" alt="Spotify" style="width: 120px; height: auto;">
-            </a>
-            <a href="http://www.amazon.com/gp/product/B09CKG5YL5/?tag=distrokid06-20" style="transition: transform 0.3s ease;">
-              <img class="music-link" src="img/amazonmusic.png" loading="lazy" alt="Amazon Music" style="width: 120px; height: auto;">
-            </a>
-          </div>
-
-          <!-- Album Content Row -->
-          <div class="album-content-row" style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-            
-            <!-- Left Side: Album Covers -->
-            <div class="album-covers" style="flex: 1; min-width: 300px;">
-              <div class="cover-items" style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
-                <div class="cover-item" style="width: 100%; max-width: 300px;">
-                  <img src="img/album_cover_goodasgold_outside_72.jpg" class="img-fluid album-cover" alt="Good As Gold Album Cover - Outside" loading="lazy" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);">
-                </div>
-                <div class="cover-item" style="width: 100%; max-width: 300px;">
-                  <img src="img/album_cover_goodasgold_inside_72.jpg" class="img-fluid album-cover" alt="Good As Gold Album Cover - Inside" loading="lazy" style="width: 100%; border-radius: 10px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);">
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Side: Video -->
-            <div class="album-video" style="flex: 1; min-width: 300px;">
-              <h4 class="video-title" style="text-align: center; margin-top: 15px; color: #2c3e50; font-size: 1.2rem;">Power of Will</h4>
-              <div class="video-thumbnail">
-                <video class="w-100" controls loading="lazy" poster="img/power_of_will.jpg" style="width: 100%; border-radius: 10px;">
-                  <source src="videos/power_of_will.mp4" type="video/mp4">
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-            </div>
-
-          </div>
+<section class="section-album" id="healing_album">
+  <!-- Album styles moved to album.css -->
+  <div class="album-card-harmony">
+    <div class="album-info-harmony">
+      <div class="album-title-harmony">Album – Good as Gold</div>
+      <div class="album-desc-harmony">Let the golden tones and shimmering harmonies of this album guide you into a state of deep relaxation and inner balance. Each track is crafted to soothe, uplift, and restore harmony to your mind, body, and spirit.</div>
+      <div class="album-covers-harmony">
+        <a href="img/album_cover_goodasgold_outside_72.jpg" class="album-popup">
+          <img src="img/album_cover_goodasgold_outside_72.jpg" alt="Good As Gold Album Cover - Outside">
+        </a>
+        <a href="img/album_cover_goodasgold_inside_72.jpg" class="album-popup">
+          <img src="img/album_cover_goodasgold_inside_72.jpg" alt="Good As Gold Album Cover - Inside">
+        </a>
+      </div>
+    </div>
+    <div class="album-video-harmony">
+      <div class="video-card">
+        <h4>Featured Track: Power of Will</h4>
+        <div class="video-thumbnail">
+          <video class="w-100" controls loading="lazy" poster="img/power_of_will.jpg">
+            <source src="videos/power_of_will.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+      <div class="album-music-info">
+        <div class="music-links-harmony">
+          <a href="https://music.apple.com/us/album/good-as-gold/1581055861?uo=4&app=music&at=1001lry3&ct=dashboard" target="_blank" title="Apple Music">
+            <img src="img/icons/apple-music.jpg" alt="Apple Music">
+          </a>
+          <a href="https://open.spotify.com/album/3EqDTK6P1RwrbA6vAWBPNU" target="_blank" title="Spotify">
+            <img src="img/icons/spotify-music.jpg" alt="Spotify">
+          </a>
+          <a href="http://www.amazon.com/gp/product/B09CKG5YL5/?tag=distrokid06-20" target="_blank" title="Amazon Music">
+            <img src="img/icons/amazon-music.jpg" alt="Amazon Music">
+          </a>
+        </div>
+        <div class="music-blurb-harmony">
+          You can listen to <span class="album-title">“Good as Gold”</span> on your favorite music platform above, or simply search for <span class="artist-name">“Eric Paul Levy – Good as Gold”</span> on any major streaming service.
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="connect" style="background-color: rgba(0,197,215, 0.8);" id="connect">
-  <div class="container">
-    <div class="row">
-      <div class="center" style="background-color: rgba(0,0,0,0.8); padding: 10px 10px 10px 10px;">
-        <h2 style="color: white; text-transform: uppercase; text-align: center;">
-          <br>
-          To connect, book, or request a free consultation:
-          <br>
-          <a class="email" href="mailto:info@ericshouseofharmony.com" style="display: block;">info@ericshouseofharmony.com</a>
-          or call <a href="tel:305-767-3370" style="display: block;">305-767-3370</a>
-        </h2>
-
-        <div class="small-desd" style="color: white"><span style="color: #ed9005"></div>
-      </div>
-
+<section class="section-booking" id="connect">
+  <div class="booking-container">
+    <div class="booking-section">
+      <h3>Ready to Experience Healing Sounds?</h3>
+      <p>Book a sound healing session with Eric Paul Levy and restore your inner harmony!</p>
+      <p>Call or text <b>302-563-0164</b></p>
+      <p>Or email us directly at <a href="mailto:info@ericshouseofharmony.com">info@ericshouseofharmony.com</a></p>
     </div>
   </div>
 </section>
 
-<footer style="padding: 0; margin: 0; border: none; background: rgba(0, 51, 102, 0.85);">
-  <div class="container" style="padding: 0; margin: 0;">
-    <div class="down-footer" style="padding: 0; margin: 0;">
-      <div class="container" style="position: relative; padding: 0; margin: 0;">
+<footer>
+  <div class="container">
+    <div class="down-footer">
+      <div class="container">
         <div>
-          <p style="text-align: center; margin: 0; padding: 0; color: white;">© <span id="copyright-year"></span> All Rights Reserved.  -   Eric's House of Harmony</p>
+          <p>© <span id="copyright-year"></span> All Rights Reserved.  -   Eric's House of Harmony</p>
         </div>
       </div>
     </div>
@@ -436,6 +493,7 @@
 <script src="js/navigation.js"></script>
 <script src="js/album.js"></script>
 <script src="js/header.js"></script>
+<script src="libs/ytp-player/jquery.mb.YTPlayer.min.js"></script>
 
 <script>
 // Dynamically update copyright year
@@ -446,8 +504,61 @@
   }
 })();
 
+// Initialize YTPlayer for video background
+$(document).ready(function() {
+  $("#bgndVideo").YTPlayer();
+});
+
+// Enhanced mobile navigation
+document.addEventListener('DOMContentLoaded', function() {
+  // Old hamburger menu logic removed - using mobile overlay menu instead
+  
+  // Smooth scrolling for anchor links
+  const scrollLinks = document.querySelectorAll('.scroll-link');
+  scrollLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+});
+
+// Update scroll script to always apply 'scrolled' class
+document.addEventListener('DOMContentLoaded', function() {
+  var header = document.getElementById('header');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 10) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+});
+
 // Note: The bookService function has been moved to the ServicesManager class
 // in appointments.js to handle service booking more effectively
+</script>
+<!-- Magnific Popup JS (already in project) -->
+<script src="libs/magnific-popup/jquery.magnific-popup.min.js"></script>
+<link rel="stylesheet" href="libs/magnific-popup/magnific-popup.css">
+<script>
+  $(document).ready(function() {
+    $('.album-popup').magnificPopup({
+      type: 'image',
+      closeOnContentClick: true,
+      mainClass: 'mfp-img-mobile',
+      image: {
+        verticalFit: true
+      }
+    });
+  });
 </script>
 </body>
 </html>

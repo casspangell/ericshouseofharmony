@@ -538,12 +538,12 @@
       // Form submission
       document.getElementById('bookingForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        
         // Disable the submit button to prevent multiple submissions
         const submitButton = this.querySelector('button[type="submit"]');
         const originalText = submitButton.innerHTML;
         submitButton.disabled = true;
         submitButton.innerHTML = 'Processing...';
+        console.log('[BookingForm] Form submitted, button disabled');
         
         // Get form data
         const formData = {
@@ -591,6 +591,7 @@
             // Re-enable submit button
             submitButton.disabled = false;
             submitButton.innerHTML = originalText;
+            console.log('[BookingForm] Success, button re-enabled');
             
             // Scroll to the response
             response.scrollIntoView({ behavior: 'smooth' });
@@ -613,6 +614,7 @@
             // Re-enable submit button
             submitButton.disabled = false;
             submitButton.innerHTML = originalText;
+            console.log('[BookingForm] Failure, button re-enabled');
             
             // Scroll to the error
             response.scrollIntoView({ behavior: 'smooth' });

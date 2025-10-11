@@ -3,16 +3,16 @@
 <html class="no-js" lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Eric's House of Harmony</title>
-    <meta name="description" content="">
+    <title>Eric's House of Harmony - The Great Song</title>
+    <meta name="description" content="Discover The Great Song - an interactive and transformative sound and music experience with Eric Paul Levy">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     
-    <meta property="og:title" content="Eric's House of Harmony" />
+    <meta property="og:title" content="Eric's House of Harmony - The Great Song" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="http://www.ericshouseofharmony.com/img/og_image_400.jpg" />
-    <meta property="og:url" content="https://www.ericshouseofharmony.com" />
-    <meta property="og:description" content="Guitarist, Signer/Songwriter, Sound Healer" />
+    <meta property="og:url" content="https://www.ericshouseofharmony.com/greatsong" />
+    <meta property="og:description" content="Discover The Great Song - an interactive and transformative sound and music experience" />
 
     <!--Favicon-->
     <link rel="icon" href="img/favicon/favicon.ico">
@@ -20,6 +20,17 @@
     <link rel="stylesheet" href="css/libs.css">
     <!--Main css-->
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/rock.css">
+    <link rel="stylesheet" href="css/shows.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/album.css">
+    <link rel="stylesheet" href="css/wavesurfer.css">
+    <link rel="stylesheet" href="css/topcontent.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/footer.css">
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,38 +43,287 @@
   box-sizing: border-box;
 }
 
-#intro_video {
-  position: fixed;
-  z-index: -1;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Great Song page specific styling */
+.greatsong-hero {
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 40px;
+  color: #333;
+  margin-bottom: 0;
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
   right: 0;
   bottom: 0;
-  min-width: 100%; 
-  min-height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
 }
 
-.playbutton {
-  position: fixed;
-  z-index: 25;
+.connect-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
-  color: #f1f1f1;
-  width: 100%;
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+  pointer-events: none;
 }
 
-#play_button {
-  width: 300px;
+.section-booking {
+  position: relative;
+  z-index: 1;
+  padding-top: 5px;
+  padding-bottom: 70px;
+}
+
+.greatsong-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.greatsong-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00c5d7, #0099aa, #00c5d7);
+  background-size: 200% 100%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.greatsong-title {
+  font-family: 'HigherJump', Arial, sans-serif;
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.greatsong-subtitle {
+  font-family: 'Bilbo', cursive;
+  font-size: 5.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #00c5d7;
+  text-transform: capitalize;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.greatsong-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 40px;
+  text-align: left;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: sans-serif;
+}
+
+.greatsong-text p {
+  margin-bottom: 30px;
+  padding: 0 20px;
+  text-indent: 0;
+  position: relative;
+}
+
+.greatsong-text p:first-of-type {
+  font-size: 16px;
+  color: #333;
+  border-left: 4px solid #00c5d7;
+  padding-left: 25px;
+  margin-bottom: 35px;
+  font-family: sans-serif;
+}
+
+.greatsong-text p:first-of-type::before {
+  content: '"';
+  font-size: 3rem;
+  color: #00c5d7;
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  font-family: 'Bilbo', cursive;
+}
+
+.greatsong-text a {
+  color: #00c5d7;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.greatsong-text a:hover {
+  color: #ed9005;
+}
+
+.highlight {
+  color: #00c5d7;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  background: linear-gradient(120deg, rgba(0, 197, 215, 0.1) 0%, rgba(0, 197, 215, 0.1) 100%);
+  padding: 2px 8px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.highlight:hover {
+  background: linear-gradient(120deg, rgba(0, 197, 215, 0.2) 0%, rgba(0, 197, 215, 0.2) 100%);
+  transform: translateY(-1px);
+}
+
+.emphasis {
+  font-weight: bold;
+  color: #ed9005;
+  font-size: 1.4rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .greatsong-title {
+    font-size: 3rem;
+  }
+  
+  .greatsong-subtitle {
+    font-size: 4rem;
+  }
+  
+  .greatsong-content {
+    padding: 30px 25px;
+    margin: 20px;
+  }
+  
+  .greatsong-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 10px;
+  }
+  
+  .greatsong-text p:first-of-type {
+    font-size: 16px;
+    padding-left: 20px;
+  }
+  
+  .booking-section a[href^="mailto:"] {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .greatsong-title {
+    font-size: 2.5rem;
+  }
+  
+  .greatsong-subtitle {
+    font-size: 4rem;
+  }
+  
+  .greatsong-content {
+    padding: 25px 20px;
+    margin: 15px;
+  }
+  
+  .greatsong-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 5px;
+  }
+  
+  .greatsong-text p:first-of-type {
+    font-size: 16px;
+    padding-left: 15px;
+  }
+  
+  .greatsong-text p:first-of-type::before {
+    font-size: 2.5rem;
+    left: -5px;
+    top: -5px;
+  }
+  
+  .booking-section a[href^="mailto:"] {
+    font-size: 14px;
+  }
+}
+
+/* Contact section responsive email */
+.booking-section a[href^="mailto:"] {
   font-size: 18px;
-  padding: 10px;
-  border: none;
-  background: #ed9005;
-  color: #fff;
-  cursor: pointer;
+  transition: font-size 0.3s ease;
+  word-break: break-all;
 }
 
-#play_button:hover {
-  background: #ddd;
-  color: black;
+/* Back to top button */
+.top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: rgba(0, 197, 215, 0.8);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.top:hover {
+  background: rgba(237, 144, 5, 0.8);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.top i {
+  font-size: 1.5rem;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Comforter&display=swap');
@@ -73,144 +333,123 @@
 
   </head>
   <body class="dark-load">
-    <header class="top-nav page-header" id="top-nav" style="background-color: rgba(0,0,0,0.3);">
-      <div class="container"><a class="logo smooth-scroll" href="#"><img class="logo-white" src="img/logo.png" alt="logo"><img class="logo-dark" src="img/logodark.png" alt="logo"></a>
-        <nav class="top-menu">
-          <ul class="sf-menu">
-            <!--Menu default-->
-            <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/">Home</a></li>
-            <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com#bookings">Sound Healing</a></li>
-            <li><a class="smooth-scroll" href="/rockmusic"/>Rock Music</a></li>
-            <li><a class="smooth-scroll">Albums</a>
-              <ul>
-                <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/#healing_album">Album - Good as Gold</a></li>
-                <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/rockmusic#rock_album">Album - All Over the Place</a></li>
+    <!-- Header -->
+    <header class="main-header" id="header">
+      <div class="container">
+        <!-- Website Name -->
+        <div class="website-name">Eric Paul Levy</div>
+
+        <!-- Navigation Menu -->
+        <nav class="navigation-menu" id="navigation-menu">
+          <ul>
+            <li><a href="https://www.ericshouseofharmony.com">Home</a></li>
+            <li>
+              <a href="#">Albums <span class="dropdown-arrow"></span></a>
+              <ul class="dropdown">
+                <li><a href="https://www.ericshouseofharmony.com/#healing_album" class="scroll-link">Album - Good as Gold</a></li>
+                <li><a href="https://www.ericshouseofharmony.com/#rock_album" class="scroll-link">Album - All Over the Place</a></li>
               </ul>
             </li>
-            <li><a class="smooth-scroll" href="#connect">Connect</a>
+            <li><a href="https://www.ericshouseofharmony.com/soundhealing">Sound Healing</a></li>
+            <li><a href="https://www.ericshouseofharmony.com">Rock Music</a></li>
+            <li><a href="#connect" class="scroll-link">Connect</a></li>
           </ul>
-          <!-- Start toggle menu--><a class="toggle-mnu" href="#"><span></span></a>
         </nav>
-        <!-- Start mobile menu-->
-        <div id="mobile-menu">
-          <div class="inner-wrap">
-            <nav>
-              <ul class="nav_menu">
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com">Home</a></li>
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/#bookings">Sound Healing</a></li>
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/rockmusic">Rock Music</a></li>
-              <li><a class="smooth-scroll">Albums</a>
-                <ul>
-                  <li><a class="smooth-scroll" href="#healing_album">Album - All Over the Place</a></li>
-                  <li><a class="smooth-scroll" href="/rockmusic.html#rock_album">Album - Good as Gold</a></li>
-                </ul>
-              </li>
-              <li><a class="smooth-scroll" href="#connect">Connect</a>
-              </ul>
-            </nav>
-          </div>
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger-menu" id="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
-        <!-- End mobile menu-->
       </div>
     </header>
 
-    <!-- Start slider section-->
+    <!-- Video Background -->
+    <a class="player" id="bgndVideo" data-property="{videoURL:'https://youtu.be/xLHVkY2UO4A',containment:'body', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, mute:true, quality:'default'}"></a>
 
-    <div class="slider" id="top">
-      <div id="preloader">
-        <div id="status"></div>
-      </div>
-
-    <div class="" id="top">
-
-       <div class="">
-
-        <div class=""  style="background-color:rgba(255, 255, 255, 0.85);">
-          <div class="container-slide vertical-align center">
-            <div class="container">
-              <div class="row">
-
-                <div class="col-md-12">
-                  <div class="heading-title-big" style="padding-top:60px;">Eric Paul Levy</div><span class="after"></span>
-                </div>
-
-                <div class="col-md-12" style="padding-bottom: 15px;">
-                  <h2 style=" text-transform: uppercase; size: 41px;">The Great Song</h2>
-
-                  <p style="text-align: left;">After many years in the performing and healing arts, I am incredibly grateful and excited to offer
-a new, interactive and transformative sound and music experience, The Great Song.<br><br>  
-                  Discover the essence of The Great Song – a reflection of life itself. Life can be likened to a melodious composition, an unending symphony composed of countless notes and melodies contributed by all species and beings on mother earth. Just like a vast symphony, we all play our part, contributing our distinct tones and timbres that form our individual frequencies. This personal resonance is what we refer to as our "home note." Immerse yourself in the harmonious exploration of The Great Song and embrace the profound interconnectedness of existence.<br><br>   
-                  A truly exceptional song encompasses more than just a pleasing tone; it also possesses a gentle and effortless rhythm. It seamlessly weaves in and out, flowing through you without drawing attention. Such a song has the power to stir and inspire when motivation is required, while also offering solace and tranquility for moments of relaxation. Allow yourself to be moved by the captivating allure of a great song, effortlessly uplifting and soothing as you need it to be.<br><br> 
-                  In this 2-3 hour interactive workshop, we will dive deep into the breath, sound, music and
-mantra. I have put together a lot of fun experiences for us to share together, from sounding out
-how we feel, to discovering our collective frequency and rhythm.<br><br>
-                  We will begin with a simple breathwork exercise, followed by a discussion on sound and its
-relation to life. We will then explore rhythm and have a hands-on drum circle experience where
-we will come together and create our group's mantra. Lastly, we will put it all together and write
-a final song that we will perform as a group.<br><br>
-                  Our vision for The Great Song is to offer different experiences to individuals and communities,
-using sound, rhythm, and music in a fun, interactive, and therapeutic way. At the core of our mission lies the intention to foster greater harmony, both on an individual level and within communities, by embracing the profound interplay of music. By recognizing the interconnectedness that music brings, we strive to contribute to the improvement of humanity and our planet as a whole. Through the transformative power of music, we aim to create a world where individuals and communities thrive in harmony, embracing the shared journey towards a brighter future.<br><br>
-<b>A great song will have words that are meaningful, heartfelt and clear. What is the point of
-a song, or life if there is no meaning.</b><br><br>
-Join us in experiencing The Great Song, and let&#39;s create a harmonious community together.
-Bring your drum, percussion or instrument of choice with you.
-                 </p>
-                </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <!-- Great Song Hero Section -->
+    <div class="greatsong-hero" id="top">
+      <!-- Semi-transparent white overlay -->
+      <div class="video-overlay"></div>
+      <div class="greatsong-content">
+        <div class="greatsong-subtitle">The Great Song</div>
+        
+        <div class="greatsong-text">
+          <p>After many years in the performing and healing arts, I am incredibly grateful and excited to offer a new, interactive and transformative sound and music experience, <span class="highlight">The Great Song</span>.</p>
+          
+          <p>Discover the essence of The Great Song – a reflection of life itself. Life can be likened to a melodious composition, an unending symphony composed of countless notes and melodies contributed by all species and beings on mother earth. Just like a vast symphony, we all play our part, contributing our distinct tones and timbres that form our individual frequencies. This personal resonance is what we refer to as our <span class="highlight">"home note"</span>. Immerse yourself in the harmonious exploration of The Great Song and embrace the profound interconnectedness of existence.</p>
+          
+          <p>A truly exceptional song encompasses more than just a pleasing tone; it also possesses a gentle and effortless rhythm. It seamlessly weaves in and out, flowing through you without drawing attention. Such a song has the power to stir and inspire when motivation is required, while also offering solace and tranquility for moments of relaxation. Allow yourself to be moved by the captivating allure of a great song, effortlessly uplifting and soothing as you need it to be.</p>
+          
+          <p>In this <span class="highlight">2-3 hour interactive workshop</span>, we will dive deep into the breath, sound, music and mantra. I have put together a lot of fun experiences for us to share together, from sounding out how we feel, to discovering our collective frequency and rhythm.</p>
+          
+          <p>We will begin with a simple breathwork exercise, followed by a discussion on sound and its relation to life. We will then explore rhythm and have a hands-on drum circle experience where we will come together and create our group's mantra. Lastly, we will put it all together and write a final song that we will perform as a group.</p>
+          
+          <p>Our vision for The Great Song is to offer different experiences to individuals and communities, using sound, rhythm, and music in a fun, interactive, and therapeutic way. At the core of our mission lies the intention to foster greater harmony, both on an individual level and within communities, by embracing the profound interplay of music. By recognizing the interconnectedness that music brings, we strive to contribute to the improvement of humanity and our planet as a whole. Through the transformative power of music, we aim to create a world where individuals and communities thrive in harmony, embracing the shared journey towards a brighter future.</p>
+          
+          <p class="emphasis">A great song will have words that are meaningful, heartfelt and clear. What is the point of a song, or life if there is no meaning.</p>
+          
+          <p>Join us in experiencing The Great Song, and let's create a harmonious community together. <span class="highlight">Bring your drum, percussion or instrument of choice with you.</span></p>
         </div>
       </div>
     </div>
 
-
-
-
-          <!--Section trigger-->
-    <section class="section-trigger" style="background-color: rgba(0,197,215, 0.8);" id="connect">
-      <div class="container">
-        <div class="row">  
-        </div>
-          <div class="row">
-            <div class="center" style="background-color: rgba(0,0,0,0.8); padding: 10px 10px 10px 10px">
-              <h2 style="color: white; text-transform: uppercase; text-align: center;">
-                <br>
-                To connect, book, or request a free consultation:
-                <br>
-                <a href="mailto:info@ericshouseofharmony.com" style="display: block;">info@ericshouseofharmony.com</a>
-                or call <a href="tel:305-767-3370" style="display: block;">305-767-3370</a>
-              </h2>
-
-              <div class="small-desd" style="color: white"><span style="color: #ed9005"></span></div>
-            </div>
+    <!-- Contact Section -->
+    <section class="section-booking bg-white-section" id="connect">
+      <!-- Semi-transparent white overlay for connect section -->
+      <div class="connect-overlay"></div>
+      <div class="booking-container" style="max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 3;">
+        <div class="booking-section" style="padding: 20px; background-color: #ffffff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);">
+          <h3 style="font-size: 24px; color: #333;">Ready to Experience The Great Song?</h3>
+          <p style="font-size: 18px;">Book a workshop, sound healing session, live show, or request a free consultation with Eric Paul Levy!</p>
+          <p style="margin-top: 20px;">Call or text <b>305-767-3370</b></p>
+          <p style="margin-top: 20px;">Or email us directly at<br><a href="mailto:info@ericshouseofharmony.com" style="color: #6633cc;">info@ericshouseofharmony.com</a></p>
         </div>
       </div>
     </section>
 
-  <footer style="padding-top:0px;" style="background-color: rgba(102, 102, 102, 0.9);">
+    <!-- Footer -->
+    <footer style="padding-top:0px;">
       <div class="container">
-      <div class="down-footer">
-        <div class="container" style="position: relative;">
+        <div class="down-footer">
+          <div class="container" style="position: relative;">
             <div>
-              <p style="text-align: center;">© 2024 All Rights Reserved.  -   Eric's House of Harmony</p>
+              <p style="text-align: center;">© <span id="copyright-year"></span> All Rights Reserved. - Eric's House of Harmony</p>
             </div>
           </div>
-
+        </div>
       </div>
     </footer>
 
-    
-    <div class="top icon-down toTopFromBottom" style="z-index:9999"><a class="smooth-scroll" href="#top"><i class="pe-7s-angle-up"></i></a></div>
+    <!-- Back to top button -->
+    <div class="top icon-down toTopFromBottom">
+      <a class="smooth-scroll" href="#top">
+        <i class="pe-7s-angle-up"></i>
+      </a>
+    </div>
 
     <script src="js/libs.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/navigation.js"></script>
     <script src="https://kit.fontawesome.com/facd3cc4f3.js" crossorigin="anonymous"></script>
-    <script src='https://www.google.com/recaptcha/api.js'></script>
     <script src="validator.js"></script>
     <script src="contact.js"></script>
+    <script src="libs/ytp-player/jquery.mb.YTPlayer.min.js"></script>
+    <script>
+    // Dynamically update copyright year
+    (function() {
+      var yearSpan = document.getElementById('copyright-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    })();
+
+    // Initialize YTPlayer for video background
+    $(document).ready(function() {
+      $("#bgndVideo").YTPlayer();
+    });
+    </script>
 
   </body>
 </html>

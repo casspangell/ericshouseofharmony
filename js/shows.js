@@ -5,7 +5,7 @@ let shows = [];
 // Adjust `showsPerPage` based on screen size
 function adjustShowsPerPage() {
     if (window.innerWidth <= 480) {
-        showsPerPage = 6;
+        showsPerPage = 6; // 3 rows × 2 columns for very small screens
     } else if (window.innerWidth <= 768) {
         showsPerPage = 6;
     } else {

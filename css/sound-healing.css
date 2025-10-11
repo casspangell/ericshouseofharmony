@@ -5,7 +5,7 @@
     /* Enhanced Service Cards Styling */
     .services-cards-harmony {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 30px;
       padding: 0 20px;
     }
@@ -316,7 +316,6 @@
 
     @media (max-width: 768px) {
       .services-cards-harmony {
-        grid-template-columns: 1fr;
         gap: 20px;
         padding: 0 10px;
       }
@@ -405,13 +404,17 @@
     }
 
     @media (max-width: 480px) {
+      .services-cards-harmony {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 0 15px;
+      }
       .service-card-harmony {
-        padding: 20px 15px;
+        padding: 24px 12px 18px 12px;
+        min-height: 300px;
       }
-
-      .about-card {
-        padding: 20px;
-      }
+      .service-card-title { font-size: 1.1rem; }
+      .service-card-desc { font-size: 1rem; }
     }
 
     /* Album Section Hover Effects */
@@ -459,3 +462,51 @@
       color: #666;
       font-size: 1.2rem;
     }
+
+/* Responsive Styles for Bio Section */
+@media (max-width: 900px) {
+  .flex-cert-bio {
+    flex-direction: row !important;
+    gap: 24px !important;
+    padding: 0 10px !important;
+  }
+  .bio-card, .cert-card, .bio-card-main {
+    padding: 25px !important;
+  }
+  .banner-title {
+    font-size: 28px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .flex-cert-bio {
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 0 5px !important;
+  }
+  .section-bio {
+    padding: 40px 0 !important;
+  }
+  .bio-content {
+    padding: 0 15px !important;
+  }
+  .bio-card, .cert-card, .bio-card-main {
+    padding: 20px !important;
+    margin-bottom: 20px !important;
+  }
+  .banner-title {
+    font-size: 22px !important;
+  }
+  .cert-item {
+    font-size: 16px !important;
+  }
+  .plain-text {
+    font-size: 16px !important;
+  }
+}
+
+/* Bio Section Base Styles */
+.section-bio {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}

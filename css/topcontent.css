@@ -13,85 +13,259 @@
 
 .row {
     display: flex;
-    flex-wrap: wrap; /* Allows wrapping on smaller screens */
-    margin: 0 -10px; /* Adjust padding between children */
-    gap: 20px;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+    align-items: stretch;
 }
 
 .read-bio {
     margin-top: 22px;
 }
 
-.text-section {
-    padding: 10px;
+/* Two-column layout for bio and video */
+.bio-column {
     flex: 1;
+    min-width: 300px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
-.video-section {
-    padding-top: 10px;
-    padding-bottom: 10px;
+.video-column {
     flex: 1;
+    min-width: 300px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+    border-radius: 12px;
+    margin: 10px 0;
 }
 
-.text-section {
+.bio-column {
     background-color: rgba(153, 51, 51, 1.0);
     color: white;
-    padding: 15px;
-    border-radius: 8px; /* Optional: Rounded corners for uniformity */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    margin: 10px 0;
+}
+
+.bio-column .bio {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.bio-column .plain-text {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex-grow: 1;
 }
 
 .read-bio a {
     color: #fff;
     text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.read-bio a:hover {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+/* Video section styling */
+.video-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
 }
 
 .video-thumbnail {
+    width: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .video-thumbnail video {
-    width: 100%; /* Video matches the width of its parent container */
-    height: auto; /* Maintain aspect ratio */
-    border-radius: 8px; /* Optional: Rounded corners */
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional: Shadow */
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
+/* Desktop specific improvements */
+@media (min-width: 1024px) {
+    .main-info {
+        padding: 60px 40px;
+    }
+    
     .row {
-        flex-direction: column; /* Stack elements vertically */
+        gap: 40px; /* Add gap between bio and video columns */
+        margin: 0;
     }
-
+    
+    .bio-column {
+        flex: 1;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .bio-column .bio {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .bio-column .plain-text {
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+    
+    .video-column {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+    }
+    
     .video-section {
-        order: 2; /* Ensures video is below the text */
+        flex: 1 1 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
     }
-
-    .text-section {
-        order: 1; /* Ensures text is above the video */
+    
+    .video-thumbnail {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
-
-    .text-section,
-    .video-section {
-        padding: 10px 15px; /* Reduce padding for smaller screens */
-    }
-
+    
     .video-thumbnail video {
-        width: 100%; /* Match the width of the text section */
-        height: auto; /* Maintain aspect ratio */
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+}
+
+/* Large desktop layout - 1440px and larger */
+@media (min-width: 1440px) {
+    .bio-column .plain-text {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 25px;
+    }
+}
+
+/* Tablet responsive */
+@media (max-width: 1023px) and (min-width: 769px) {
+    .main-info {
+        padding: 40px 20px;
+    }
+    
+    .bio-column,
+    .video-column {
+        padding: 15px;
+    }
+    
+    .bio-column {
+        padding: 25px;
+    }
+    
+    .video-section {
+        gap: 15px;
+    }
+    
+    .video-thumbnail video {
+        border-radius: 6px;
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .main-info {
+        padding: 20px 15px;
+    }
+    
+    .row {
+        flex-direction: column;
+        margin: 0;
+        gap: 15px;
+    }
+
+    .bio-column {
+        order: 1;
+        padding: 20px;
+        margin: 0;
+        flex-direction: column;
+    }
+
+    .video-column {
+        order: 2;
+        width: 100%;
+        margin: 0;
+        padding: 15px;
+        align-self: center;
+    }
+    
+    .video-section {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+    
+    .video-thumbnail {
+        width: 100%;
+    }
+    
+    .video-thumbnail video {
+        width: 100%;
+        border-radius: 6px;
     }
 }
 
 @media (max-width: 480px) {
-    .text-section,
-    .video-section {
-        padding: 10px; /* Further reduce padding for mobile */
+    .main-info {
+        padding: 20px 10px;
     }
-
-    .video-thumbnail video {
-        width: 100%; /* Match full width of smaller screens */
-        height: auto; /* Maintain aspect ratio */
+    
+    .row {
+        gap: 10px;
+    }
+    
+    .bio-column {
+        padding: 15px;
+        margin: 0;
+    }
+    
+    .video-column {
+        padding: 10px;
+        margin: 0;
+    }
+    
+    .booking-section {
+        margin-left: 10px;
+        margin-right: 10px;
     }
 }
+

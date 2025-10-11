@@ -1,24 +1,39 @@
-/* Footer Styling */
+/* Footer Styles */
+
 footer {
-    background-color: rgba(0,0,0,0.8);
-    color: #606060;
-    height: 50px; /* Fixed height */
-    display: flex; /* Flexbox for centering */
-    align-items: center; /* Vertically center content */
-    justify-content: center; /* Horizontally center content */
-    width: 100%; /* Full width of the screen */
-    position: relative; /* Ensure it stays at the bottom */
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: rgba(0, 51, 102, 0.85);
+  width: 100%;
+}
+
+footer .container {
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
+}
+
+footer .down-footer {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+footer .down-footer .container {
+  position: relative;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 1200px;
+  width: 100%;
 }
 
 footer p {
-    margin: 0; /* Remove default margin */
-    font-size: 1.5rem; /* Adjust font size for readability */
-    text-align: center; /* Center align the text */
-     color: #757575;
-}
-
-@media (max-width: 480px) {
-    footer p {
-        font-size: 1rem; /* Adjust font size for readability */
-    }
+  text-align: center;
+  margin: 0;
+  padding: 15px 20px;
+  color: white;
+  width: 100%;
+  display: block;
 }

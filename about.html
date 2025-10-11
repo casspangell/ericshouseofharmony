@@ -3,16 +3,16 @@
 <html class="no-js" lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Eric's House of Harmony</title>
-    <meta name="description" content="">
+    <title>Eric's House of Harmony - About</title>
+    <meta name="description" content="Learn about Eric Paul Levy - Guitarist, Singer/Songwriter, and Sound Healer">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
     
-    <meta property="og:title" content="Eric's House of Harmony" />
+    <meta property="og:title" content="Eric's House of Harmony - About" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="http://www.ericshouseofharmony.com/img/og_image_400.jpg" />
-    <meta property="og:url" content="https://www.ericshouseofharmony.com" />
-    <meta property="og:description" content="Guitarist, Signer/Songwriter, Sound Healer" />
+    <meta property="og:url" content="https://www.ericshouseofharmony.com/about" />
+    <meta property="og:description" content="Learn about Eric Paul Levy - Guitarist, Singer/Songwriter, and Sound Healer" />
 
     <!--Favicon-->
     <link rel="icon" href="img/favicon/favicon.ico">
@@ -20,6 +20,17 @@
     <link rel="stylesheet" href="css/libs.css">
     <!--Main css-->
     <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/rock.css">
+    <link rel="stylesheet" href="css/shows.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/testimonials.css">
+    <link rel="stylesheet" href="css/booking.css">
+    <link rel="stylesheet" href="css/album.css">
+    <link rel="stylesheet" href="css/wavesurfer.css">
+    <link rel="stylesheet" href="css/topcontent.css">
+    <link rel="stylesheet" href="css/buttons.css">
+    <link rel="stylesheet" href="css/footer.css">
 
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,38 +43,270 @@
   box-sizing: border-box;
 }
 
-#intro_video {
-  position: fixed;
-  z-index: -1;
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
+  color: #333;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* About page specific styling */
+.about-hero {
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 40px; /* reduced from 60px */
+  color: #333;
+  margin-bottom: 0; /* removed gap */
+  min-height: 100vh;
+  z-index: 1;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
   right: 0;
   bottom: 0;
-  min-width: 100%; 
-  min-height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
 }
 
-.playbutton {
-  position: fixed;
-  z-index: 25;
+.connect-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.3);
-  color: #f1f1f1;
-  width: 100%;
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  z-index: 1;
+  pointer-events: none;
 }
 
-#play_button {
-  width: 300px;
-  font-size: 18px;
-  padding: 10px;
-  border: none;
-  background: #ed9005;
-  color: #fff;
-  cursor: pointer;
+.section-booking {
+  position: relative;
+  z-index: 1;
+  padding-top: 5px;
+  padding-bottom: 70px;
 }
 
-#play_button:hover {
-  background: #ddd;
-  color: black;
+.about-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.about-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00c5d7, #0099aa, #00c5d7);
+  background-size: 200% 100%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.about-title {
+  font-family: 'HigherJump', Arial, sans-serif;
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+.about-subtitle {
+  font-family: 'Bilbo', cursive;
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 50px;
+  color: #00c5d7;
+  text-transform: capitalize;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.about-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 40px;
+  text-align: left;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  font-family: sans-serif;
+}
+
+.about-text p {
+  margin-bottom: 30px;
+  padding: 0 20px;
+  text-indent: 0;
+  position: relative;
+}
+
+.about-text p:first-of-type {
+  font-size: 16px;
+  color: #333;
+  border-left: 4px solid #00c5d7;
+  padding-left: 25px;
+  margin-bottom: 35px;
+  font-family: sans-serif;
+}
+
+.about-text p:first-of-type::before {
+  content: '"';
+  font-size: 3rem;
+  color: #00c5d7;
+  position: absolute;
+  left: -10px;
+  top: -10px;
+  font-family: 'Bilbo', cursive;
+}
+
+.about-text a {
+  color: #00c5d7;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.about-text a:hover {
+  color: #ed9005;
+}
+
+.highlight {
+  color: #00c5d7;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  background: linear-gradient(120deg, rgba(0, 197, 215, 0.1) 0%, rgba(0, 197, 215, 0.1) 100%);
+  padding: 2px 8px;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.highlight:hover {
+  background: linear-gradient(120deg, rgba(0, 197, 215, 0.2) 0%, rgba(0, 197, 215, 0.2) 100%);
+  transform: translateY(-1px);
+}
+
+
+
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .about-title {
+    font-size: 3rem;
+  }
+  
+  .about-subtitle {
+    font-size: 3rem;
+  }
+  
+  .about-content {
+    padding: 30px 25px;
+    margin: 20px;
+  }
+  
+  .about-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 10px;
+  }
+  
+  .about-text p:first-of-type {
+    font-size: 16px;
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-title {
+    font-size: 2.5rem;
+  }
+  
+  .about-subtitle {
+    font-size: 2.5rem;
+  }
+  
+  .about-content {
+    padding: 25px 20px;
+    margin: 15px;
+  }
+  
+  .about-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 0 5px;
+  }
+  
+  .about-text p:first-of-type {
+    font-size: 16px;
+    padding-left: 15px;
+  }
+  
+  .about-text p:first-of-type::before {
+    font-size: 2.5rem;
+    left: -5px;
+    top: -5px;
+  }
+}
+
+/* Back to top button */
+.top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: rgba(0, 197, 215, 0.8);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.top:hover {
+  background: rgba(237, 144, 5, 0.8);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.top i {
+  font-size: 1.5rem;
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Comforter&display=swap');
@@ -73,135 +316,123 @@
 
   </head>
   <body class="dark-load">
-    <header class="top-nav page-header" id="top-nav" style="background-color: rgba(0,0,0,0.3);">
-      <div class="container"><a class="logo smooth-scroll" href="#"><img class="logo-white" src="img/logo.png" alt="logo"><img class="logo-dark" src="img/logodark.png" alt="logo"></a>
-        <nav class="top-menu">
-          <ul class="sf-menu">
-            <!--Menu default-->
-            <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/">Home</a></li>
-            <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com#bookings">Sound Healing</a></li>
-            <li><a class="smooth-scroll" href="/rockmusic"/>Rock Music</a></li>
-            <li><a class="smooth-scroll">Albums</a>
-              <ul>
-                <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/#healing_album">Album - Good as Gold</a></li>
-                <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/rockmusic#rock_album">Album - All Over the Place</a></li>
+    <!-- Header -->
+    <header class="main-header" id="header">
+      <div class="container">
+        <!-- Website Name -->
+        <div class="website-name">Eric Paul Levy</div>
+
+        <!-- Navigation Menu -->
+        <nav class="navigation-menu" id="navigation-menu">
+          <ul>
+            <li><a href="https://www.ericshouseofharmony.com">Home</a></li>
+            <li>
+              <a href="#">Albums <span class="dropdown-arrow"></span></a>
+              <ul class="dropdown">
+                <li><a href="https://www.ericshouseofharmony.com/#healing_album" class="scroll-link">Album - Good as Gold</a></li>
+                <li><a href="https://www.ericshouseofharmony.com/#rock_album" class="scroll-link">Album - All Over the Place</a></li>
               </ul>
             </li>
-            <li><a class="smooth-scroll" href="#connect">Connect</a>
+            <li><a href="https://www.ericshouseofharmony.com/soundhealing">Sound Healing</a></li>
+            <li><a href="https://www.ericshouseofharmony.com">Rock Music</a></li>
+            <li><a href="#connect" class="scroll-link">Connect</a></li>
           </ul>
-          <!-- Start toggle menu--><a class="toggle-mnu" href="#"><span></span></a>
         </nav>
-        <!-- Start mobile menu-->
-        <div id="mobile-menu">
-          <div class="inner-wrap">
-            <nav>
-              <ul class="nav_menu">
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com">Home</a></li>
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/#bookings">Sound Healing</a></li>
-              <li><a class="smooth-scroll" href="https://www.ericshouseofharmony.com/rockmusic">Rock Music</a></li>
-              <li><a class="smooth-scroll">Albums</a>
-                <ul>
-                  <li><a class="smooth-scroll" href="#healing_album">Album - All Over the Place</a></li>
-                  <li><a class="smooth-scroll" href="/rockmusic.html#rock_album">Album - Good as Gold</a></li>
-                </ul>
-              </li>
-              <li><a class="smooth-scroll" href="#connect">Connect</a>
-              </ul>
-            </nav>
-          </div>
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger-menu" id="hamburger-menu">
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
-        <!-- End mobile menu-->
       </div>
     </header>
 
-    <!-- Start slider section-->
 
-    <div class="slider" id="top">
-      <div id="preloader">
-        <div id="status"></div>
-      </div>
 
-    <div class="" id="top">
+    <!-- Video Background -->
+    <a class="player" id="bgndVideo" data-property="{videoURL:'https://youtu.be/xLHVkY2UO4A',containment:'body', showControls:false, autoPlay:true, loop:true, mute:true, startAt:0, opacity:1, mute:true, quality:'default'}"></a>
 
-       <div class="">
-
-        <div class=""  style="background-color:rgba(255, 255, 255, 0.85);">
-          <div class="container-slide vertical-align center">
-            <div class="container">
-              <div class="row">
-
-                <div class="col-md-12">
-                  <div class="heading-title-big" style="padding-top:60px;">Eric Paul Levy</div><span class="after"></span>
-                </div>
-
-                <div class="col-md-12" style="padding-bottom: 15px;">
-                  <h2 style=" text-transform: uppercase; size: 41px;">What a <span style="color: #00c5d7">journey</span> life is.</h2>
-                  <div class="small-desd"><span style="color: #00c5d7"></span></div>
-                  <p>I’ve been a musician most of my life. I started playing the guitar when I was 11 and by 15, I was in my first rock band, Vital Signs. Over the next 20 years, along with graduating from Drexel University with a B.A. in Music/Marketing, I was fortunate to be in a handful of great bands, most notably <span style="color: #00c5d7; text-transform: uppercase; size: 20px;">Resin</span>, <span style="color: #00c5d7; text-transform: uppercase; size: 20px;">Juliet’s Wishing Well</span>, <span style="color: #00c5d7; text-transform: uppercase; size: 20px;">Harter Attack</span> and the legendary blues band, <span style="color: #00c5d7; text-transform: uppercase; size: 20px;">Dr. Harmonica and Rockett 88</span>.<br><br>
-                    In 2010, I released my first solo CD, “All Over the Place” and in April of that year, I embarked on a six-month, cross country charity tour to support it.  It was a charity tour called “Half for Humanity”, which you can learn more about it <a href="https://www.facebook.com/half4humanity/">here</a>. After the tour, I continued to tour around the country, mostly around New Mexico / Colorado in the summer and Florida in the winter, touring my way back and forth.<br><br>
-                    In 2013, after a long summer of gigs and 13 shows in a row, I decided to take a break on my voice and did a 3-day silent meditation. During that time, I got the inspiration to create a unique sound healing CD, using only organic instruments, bridging the two worlds of secular and sacred music.<br><br>
-                    In May of 2015, I joyfully released the double Sound healing CD, “Good as Gold”.  I continue to play rock music in various venues but also offer private and group sessions using sound and music as a healing tool.
-                  </p>
-
-                  <p>Wanting to be a rock and roll star from an early age, I thought it was necessary to party like one. Fortunately, my cousin saw my condition and recommended I see her friend, an herbalist and Medicine Woman, who put me on my very first “cleanse”. This 10 day adventure changed my life
-                    forever! She also recommended a book called the Way of Herbs by Michael Tierra which began my studies in nutrition and healthy living. Since then, I have followed a wholistic approach to life and have helped others do the same.<br><br>
-                    This opening of consciousness then opened other doors of yoga, meditation and sound healing. In 2013 I became a Certified Sound Healer through Jonathan Goldman’s Healing Sounds Course. In 2014, I enrolled in the Institute for Integrative Nutrition and became a Certified Health Coach. Then In 2015 and 2016 I got certified in Reiki I and II.  Just this year, after 15 plus years of practicing yoga, I completed a 200 hour teacher training with Francois Raoult and Open Sky Yoga.<br><br>For the past 7 years I have continued my practice and have shared many of the teachings and techniques I learned over the years. I continue to work with others to help bring more balance and better health into their lives through proper nutrition and the timeless and powerful effects of sound and music.
-                  </p>
-                </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-
+    <!-- About Hero Section -->
+    <div class="about-hero" id="top">
+      <!-- Semi-transparent white overlay -->
+      <div class="video-overlay"></div>
+      <div class="about-content">
+        <div class="about-subtitle">What a <span style="color: #00c5d7">journey</span> life is.</div>
+        
+        <div class="about-text">
+          <p>I've been a musician most of my life. I started playing the guitar when I was 11 and by 15, I was in my first rock band, <span class="highlight">Vital Signs</span>. Over the next 20 years, along with graduating from Drexel University with a B.A. in Music/Marketing, I was fortunate to be in a handful of great bands, most notably <span class="highlight">Resin</span>, <span class="highlight">Juliet's Wishing Well</span>, <span class="highlight">Harter Attack</span> and the legendary blues band, <span class="highlight">Dr. Harmonica and Rockett 88</span>.</p>
+          
+          <p>In 2010, I released my first solo CD, "All Over the Place" and in April of that year, I embarked on a six-month, cross country charity tour to support it. It was a charity tour called "Half for Humanity", which you can learn more about <a href="https://www.facebook.com/half4humanity/">here</a>. After the tour, I continued to tour around the country, mostly around New Mexico / Colorado in the summer and Florida in the winter, touring my way back and forth.</p>
+          
+          <p>In 2013, after a long summer of gigs and 13 shows in a row, I decided to take a break on my voice and did a 3-day silent meditation. During that time, I got the inspiration to create a unique sound healing CD, using only organic instruments, bridging the two worlds of secular and sacred music.</p>
+          
+          <p>In May of 2015, I joyfully released the double Sound healing CD, "Good as Gold". I continue to play rock music in various venues but also offer private and group sessions using sound and music as a healing tool.</p>
+          
+          <p>Wanting to be a rock and roll star from an early age, I thought it was necessary to party like one. Fortunately, my cousin saw my condition and recommended I see her friend, an herbalist and Medicine Woman, who put me on my very first "cleanse". This 10 day adventure changed my life forever! She also recommended a book called the Way of Herbs by Michael Tierra which began my studies in nutrition and healthy living. Since then, I have followed a wholistic approach to life and have helped others do the same.</p>
+          
+          <p>This opening of consciousness then opened other doors of yoga, meditation and sound healing. In 2013 I became a Certified Sound Healer through Jonathan Goldman's Healing Sounds Course. In 2014, I enrolled in the Institute for Integrative Nutrition and became a Certified Health Coach. Then In 2015 and 2016 I got certified in Reiki I and II. Just this year, after 15 plus years of practicing yoga, I completed a 200 hour teacher training with Francois Raoult and Open Sky Yoga.</p>
+          
+          <p>For the past 7 years I have continued my practice and have shared many of the teachings and techniques I learned over the years. I continue to work with others to help bring more balance and better health into their lives through proper nutrition and the timeless and powerful effects of sound and music.</p>
         </div>
       </div>
     </div>
 
-
-
-
-          <!--Section trigger-->
-    <section class="section-trigger" style="background-color: rgba(0,197,215, 0.8);" id="connect">
-      <div class="container">
-        <div class="row">  
-        </div>
-          <div class="row">
-            <div class="center" style="background-color: rgba(0,0,0,0.8); padding: 10px 10px 10px 10px">
-                <h2 style="color: white; text-transform: uppercase; text-align: center;">
-                  <br>
-                  To connect, book, or request a free consultation:
-                  <br>
-                  <a href="mailto:info@ericshouseofharmony.com" style="display: block;">info@ericshouseofharmony.com</a>
-                  or call <a href="tel:305-767-3370" style="display: block;">305-767-3370</a>
-                </h2>
-              <div class="small-desd" style="color: white"><span style="color: #ed9005"></span></div>
-            </div>
+    <!-- Contact Section -->
+    <section class="section-booking bg-white-section" id="connect">
+      <!-- Semi-transparent white overlay for connect section -->
+      <div class="connect-overlay"></div>
+      <div class="booking-container-about">
+        <div class="booking-section-about">
+          <h3>Ready to Connect?</h3>
+          <p>Book a sound healing session, live show, or&nbsp;request a free consultation with Eric Paul Levy!</p>
+          <p>Call or text <b>305-767-3370</b></p>
+          <p>Or email us directly at <a href="mailto:info@ericshouseofharmony.com">info@ericshouseofharmony.com</a></p>
         </div>
       </div>
     </section>
 
-  <footer style="padding-top:0px;" style="background-color: rgba(102, 102, 102, 0.9);">
+    <!-- Footer -->
+    <footer style="padding-top:0px;">
       <div class="container">
-      <div class="down-footer">
-        <div class="container" style="position: relative;">
+        <div class="down-footer">
+          <div class="container" style="position: relative;">
             <div>
-              <p style="text-align: center;">© 2024 All Rights Reserved.  -   Eric's House of Harmony</p>
+              <p style="text-align: center;">© <span id="copyright-year"></span> All Rights Reserved. - Eric's House of Harmony</p>
             </div>
           </div>
-
-      </div>
+        </div>
       </div>
     </footer>
 
-    
-    <div class="top icon-down toTopFromBottom" style="z-index:9999"><a class="smooth-scroll" href="#top"><i class="pe-7s-angle-up"></i></a></div>
+    <!-- Back to top button -->
+    <div class="top icon-down toTopFromBottom">
+      <a class="smooth-scroll" href="#top">
+        <i class="pe-7s-angle-up"></i>
+      </a>
+    </div>
 
     <script src="js/libs.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/navigation.js"></script>
     <script src="https://kit.fontawesome.com/facd3cc4f3.js" crossorigin="anonymous"></script>
     <script src="validator.js"></script>
     <script src="contact.js"></script>
+    <script src="libs/ytp-player/jquery.mb.YTPlayer.min.js"></script>
+    <script>
+    // Dynamically update copyright year
+    (function() {
+      var yearSpan = document.getElementById('copyright-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    })();
+
+    // Initialize YTPlayer for video background
+    $(document).ready(function() {
+      $("#bgndVideo").YTPlayer();
+    });
+    </script>
 
   </body>
 </html>

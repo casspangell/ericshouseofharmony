@@ -1,0 +1,22 @@
+# Cursor Rules for Eric's House of Harmony
+
+## CSS and Styling Rules
+- **No inline CSS**: Avoid using inline `style` attributes. Instead, use CSS classes and external stylesheets for better maintainability and separation of concerns.
+- When styling elements, create appropriate CSS classes in the relevant CSS files and apply them to HTML elements.
+- Use semantic class names that describe the purpose or appearance of the element.
+
+## Code Organization
+- Keep HTML structure clean and semantic
+- Use external CSS files for styling
+- Maintain consistent naming conventions for CSS classes
+- Group related styles together in CSS files
+
+## General Development Guidelines
+- Follow existing code patterns and conventions in the project
+- Ensure responsive design principles are maintained
+- Test changes across different screen sizes
+- Maintain accessibility standards
+
+
+
+

@@ -27,9 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 pagination: { el: ".swiper-pagination", clickable: true },
                 loop: true,
                 breakpoints: {
-                    480: { slidesPerView: 1 }, // 1 slide on smallest screens
-                    768: { slidesPerView: 2 }, // 2 slides on medium screens
-                    1024: { slidesPerView: 3 } // 3 slides on larger screens
+                    320: { slidesPerView: 1, spaceBetween: 30 }, // 1 slide on smallest screens
+                    480: { slidesPerView: 1, spaceBetween: 40 }, // 1 slide on small screens
+                    768: { slidesPerView: 2, spaceBetween: 30 }, // 2 slides on medium screens and larger
+                    1024: { slidesPerView: 2, spaceBetween: 40 } // 2 slides on larger screens
                 },
             });
         })

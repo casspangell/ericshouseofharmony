@@ -1,0 +1,597 @@
+/* Responsive CSS - Mobile and Tablet Styles */
+
+/* Base responsive settings */
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box;
+}
+
+/* Enhanced accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .service-card-harmony {
+    border: 2px solid #000;
+  }
+  
+  .philosophy-card {
+    border: 2px solid #000;
+  }
+}
+
+/* Mobile responsive hero section */
+@media (max-width: 768px) {
+  .flex-top-section {
+    flex-direction: column !important;
+    padding: 20px 10px !important;
+    gap: 20px !important;
+    min-height: auto !important;
+  }
+  
+  .flex-left, .flex-right {
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+  
+  .small-desd {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+    padding: 0 10px;
+  }
+  
+  .healing-static-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  
+  .healing-static-row img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Remove blank space from .our-clients */
+  .our-clients {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* Remove gap after quote at 425px and below */
+@media (max-width: 425px) {
+  .heading-title {
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+  }
+  
+  .description-slide {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Mobile responsive services section */
+@media (max-width: 768px) {
+  .container {
+    padding: 60px 15px;
+  }
+  .effects-container {
+    padding: 0px 15px;
+  }
+  
+  .heading-title h2 {
+    font-size: 24px !important;
+    padding: 0 10px;
+  }
+  
+  .heading-title p {
+    font-size: 16px !important;
+    padding: 0 10px;
+  }
+  
+  .additional-services-flex {
+    margin: 20px 10px;
+    padding: 20px 15px !important;
+  }
+  
+  .additional-services-flex h3 {
+    font-size: 18px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .additional-services-flex h7 {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Mobile responsive verified effects section */
+@media (max-width: 768px) {
+  .verified-effects-title {
+    font-size: 2rem !important;
+    margin-bottom: 30px !important;
+    padding: 0 10px;
+  }
+  
+  .verified-effects-row {
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  
+  .philosophy-card {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .philosophy-card p {
+    font-size: 1.3rem !important;
+  }
+  
+  .benefits-section {
+    padding: 20px !important;
+  }
+  
+  .benefits-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .benefit-item {
+    font-size: 1.2rem !important;
+    padding: 8px 0 !important;
+  }
+}
+
+/* Mobile responsive bio section */
+@media (max-width: 768px) {
+  .flex-cert-bio {
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 0 15px;
+  }
+  
+  .blurb-small-desd {
+    font-size: 1.4rem !important;
+    padding: 0 15px;
+    margin-bottom: 20px;
+  }
+  
+  .about-card {
+    padding: 20px !important;
+  }
+  
+  .card-content h3 {
+    font-size: 1.8rem !important;
+  }
+  
+  .cert-item {
+    font-size: 1.2rem !important;
+    padding: 8px 0 !important;
+  }
+  
+  .text-section {
+    padding: 20px !important;
+  }
+  
+  .plain-text {
+    font-size: 1.3rem !important;
+    line-height: 1.6 !important;
+  }
+}
+
+/* Mobile responsive album section */
+@media (max-width: 768px) {
+  .album-info h2 {
+    font-size: 1.8rem !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .music-links {
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-bottom: 30px !important;
+  }
+  
+  .music-links img {
+    width: 100px !important;
+  }
+  
+  .album-content-row {
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+  
+  .album-covers, .album-video {
+    flex: 1 1 100% !important;
+    min-width: 100% !important;
+  }
+  
+  .video-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 15px !important;
+  }
+}
+
+/* Mobile responsive connect section */
+@media (max-width: 768px) {
+  .connect h2 {
+    font-size: 1.6rem !important;
+    padding: 0 15px;
+  }
+  
+  .connect .email {
+    font-size: 1.4rem !important;
+    word-break: break-word;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (max-width: 768px) {
+  .btn {
+    min-height: 44px;
+    padding: 12px 20px !important;
+    font-size: 1.2rem !important;
+  }
+  
+  a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .service-card-harmony .btn {
+    min-height: 50px;
+    font-size: 1.3rem !important;
+  }
+}
+
+/* Improved loading states for mobile */
+@media (max-width: 768px) {
+  .services-loading {
+    padding: 40px 20px;
+  }
+  
+  .services-loading p {
+    font-size: 1.2rem;
+  }
+  
+  .services-error {
+    padding: 20px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Ultra-mobile responsive design for 320px screens */
+@media (max-width: 320px) {
+  /* General container adjustments */
+  .container {
+    padding: 0 8px !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  
+  /* Ensure proper centering for all sections */
+  .container-slide {
+    padding: 0 8px !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+  
+  .row {
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+  
+  .col-md-12 {
+    padding: 0 8px !important;
+  }
+  
+  /* Header adjustments */
+  .website-name {
+    font-size: 18px !important;
+    padding: 8px 0 !important;
+  }
+  
+  /* Hero section improvements */
+  .flex-top-section {
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  
+  .flex-top-section {
+    padding: 15px 5px !important;
+    gap: 15px !important;
+  }
+  
+  .small-desd {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+    padding: 0 5px !important;
+  }
+  
+  .healing-static-row {
+    gap: 6px !important;
+    margin: 15px 0 !important;
+  }
+  
+  .healing-static-row img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  /* Services section improvements */
+  .heading-title {
+    text-align: center !important;
+  }
+  
+  .heading-title h2 {
+    font-size: 20px !important;
+    padding: 0 5px !important;
+    margin-bottom: 8px !important;
+    text-align: center !important;
+  }
+  
+  .services-cards-harmony {
+    text-align: center !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+  
+  .heading-title p {
+    font-size: 14px !important;
+    padding: 0 5px !important;
+    line-height: 1.4 !important;
+  }
+  
+  .additional-services-flex {
+    margin: 15px 5px !important;
+    padding: 15px 10px !important;
+  }
+  
+  .additional-services-flex h3 {
+    font-size: 16px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .additional-services-flex div {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+  }
+  
+  /* Verified effects section improvements */
+  .verified-effects-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 20px !important;
+    padding: 0 5px !important;
+  }
+  
+  .philosophy-card {
+    padding: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .philosophy-card p {
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  .benefits-section {
+    padding: 15px !important;
+  }
+  
+  .benefits-title {
+    font-size: 1.3rem !important;
+    margin-bottom: 15px !important;
+  }
+  
+  .benefit-item {
+    font-size: 1rem !important;
+    padding: 6px 0 !important;
+    line-height: 1.3 !important;
+  }
+  
+  /* Bio section improvements */
+  .flex-cert-bio {
+    gap: 15px !important;
+    padding: 0 8px !important;
+  }
+  
+  .bio-card, .cert-card, .bio-card-main {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+  }
+  /* Ensure cards are never cut off on small screens */
+  .bio-card, .cert-card, .bio-card-main {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 8px !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .banner-title {
+    font-size: 18px !important;
+    padding: 10px 5px !important;
+  }
+  
+  .cert-item {
+    font-size: 1rem !important;
+    padding: 6px 0 !important;
+    line-height: 1.3 !important;
+  }
+  
+  .plain-text {
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Album section improvements */
+  .album-card-harmony {
+    margin: 20px auto 0 auto !important;
+    border-radius: 12px !important;
+    max-width: calc(100% - 16px) !important;
+  }
+  
+
+  
+  .album-title-harmony {
+    font-size: 1.2rem !important;
+    margin-bottom: 8px !important;
+  }
+  
+  .album-desc-harmony {
+    font-size: 0.95rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .featured-track-harmony {
+    font-size: 0.9rem !important;
+    padding: 6px 8px !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .music-links-harmony {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+  }
+  
+  .music-links-harmony a {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  .music-links-harmony img {
+    max-width: 60% !important;
+  }
+  
+  .listen-now-btn {
+    font-size: 0.9rem !important;
+    padding: 8px 16px !important;
+    border-radius: 20px !important;
+  }
+  
+  /* Connect section improvements */
+  .booking-container {
+    padding: 0 8px !important;
+  }
+  
+  .booking-section {
+    padding: 15px !important;
+  }
+  
+  .booking-section h3 {
+    font-size: 20px !important;
+    margin-bottom: 10px !important;
+  }
+  
+  .booking-section p {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+  }
+  
+  /* Button improvements */
+  .btn {
+    min-height: 40px !important;
+    padding: 10px 16px !important;
+    font-size: 1rem !important;
+    border-radius: 20px !important;
+  }
+}
+
+/* For 375px and smaller: force word breaks and reduce font size/padding */
+@media (max-width: 375px) {
+  .bio-card, .cert-card, .bio-card-main {
+    word-break: break-word !important;
+    white-space: normal !important;
+    font-size: 0.95rem !important;
+    padding: 6px !important;
+  }
+  
+  .section-bio {
+    padding-top: 0 !important;
+  }
+  
+  .section-bio .into-slider {
+    padding-top: 0px !important;
+  }
+  
+  .services-section {
+    padding-bottom: 0px !important;
+  }
+  
+  .container-fluid {
+    margin-right: auto !important;
+    margin-left: auto !important;
+    padding-right: 8px !important;
+    padding-left: 0px !important;
+  }
+}
+
+/* For 320px and smaller: even smaller font and padding */
+@media (max-width: 320px) {
+  .bio-card, .cert-card, .bio-card-main {
+    word-break: break-word !important;
+    white-space: normal !important;
+    font-size: 0.9rem !important;
+    padding: 4px !important;
+  }
+}
+
+/* Music links responsive */
+@media (max-width: 600px) {
+  .music-links {
+    flex-direction: column !important;
+    gap: 15px !important;
+    margin-bottom: 30px !important;
+  }
+  
+  .blurb-small-desd {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+} 
+
+@media (max-width: 676px) {
+  .services-section {
+    padding-bottom: 20px !important;
+  }
+} 
+
+@media (max-width: 768px) {
+  header.main-header,
+  .main-header {
+    padding: 4px 0 !important;
+    min-height: 36px !important;
+  }
+  .website-name {
+    font-size: 1rem !important;
+    padding: 0 4px !important;
+  }
+  .navigation-menu ul {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .navigation-menu ul li {
+    padding: 0 4px !important;
+    margin: 0 !important;
+  }
+  .navigation-menu ul li a {
+    font-size: 0.95rem !important;
+    padding: 6px 0 !important;
+  }
+} 

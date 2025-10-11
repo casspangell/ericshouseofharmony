@@ -286,11 +286,11 @@ section, .section {
 }
 
 .main-content {
-    margin-top: 100px; /* Match the default height of the header */
+    /* margin-top: 100px; */
 }
 
 .main-header.scrolled + .main-content {
-    margin-top: 50px; /* Adjust for smaller header height when scrolled */
+    /* margin-top: 50px; */
 }
 
 .main-info {
@@ -326,4 +326,10 @@ section, .section {
         text-align: center;
         font-size: 22px;
     }
+}
+
+@media (max-width: 400px) {
+  .services-section {
+    padding-bottom: 0 !important;
+  }
 }

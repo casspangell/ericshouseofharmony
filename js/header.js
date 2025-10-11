@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
     const header = document.getElementById("header");
-    const hamburgerMenu = document.getElementById("hamburger-menu");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const closeMenu = document.getElementById("close-menu");
+    // const hamburgerMenu = document.getElementById("hamburger-menu");
+    // const mobileMenu = document.getElementById("mobile-menu");
+    // const closeMenu = document.getElementById("close-menu");
 
     let lastScrollY = window.scrollY;
 
@@ -15,14 +15,15 @@ document.addEventListener("DOMContentLoaded", () => {
         lastScrollY = window.scrollY;
     });
 
-    hamburgerMenu.addEventListener("click", () => {
-        console.log("Hamburger menu clicked");
-        mobileMenu.style.display = "flex";
-    });
+    // Hamburger menu logic removed to avoid conflict with navigation.js
+    // hamburgerMenu.addEventListener("click", () => {
+    //     console.log("Hamburger menu clicked");
+    //     mobileMenu.style.display = "flex";
+    // });
 
-    closeMenu.addEventListener("click", () => {
-        mobileMenu.style.display = "none";
-    });
+    // closeMenu.addEventListener("click", () => {
+    //     mobileMenu.style.display = "none";
+    // });
 
     window.addEventListener("scroll", () => {
         if (window.scrollY === 0) {

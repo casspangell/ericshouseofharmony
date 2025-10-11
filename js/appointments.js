@@ -220,6 +220,24 @@ class ServicesManager {
 
     this.container.innerHTML = '';
     
+    // Dynamically determine the number of columns in the grid
+    let cardsPerRow = 3;
+    if (window.getComputedStyle) {
+      const gridStyle = window.getComputedStyle(this.container);
+      const columns = gridStyle.gridTemplateColumns.split(' ').filter(Boolean);
+      cardsPerRow = columns.length;
+    }
+
+    // Calculate how many blank cards we need to add
+    const totalCards = services.length;
+    const remainder = totalCards % cardsPerRow;
+    const blankCardsNeeded = (cardsPerRow > 1 && remainder > 0) ? cardsPerRow - remainder : 0;
+    
+    // Only add blank cards if they won't create a row with only placeholder cards
+    // This prevents having a row that's entirely blank cards
+    const shouldAddBlankCards = blankCardsNeeded > 0 && blankCardsNeeded < cardsPerRow && totalCards >= 1;
+    
+    // Add all service cards
     services.forEach((service, index) => {
       try {
         const serviceCard = this.createServiceCard(service, index + 1);
@@ -239,6 +257,7 @@ class ServicesManager {
         }
       }
     });
+    // Removed: No blank placeholder cards will be added.
   }
 
   createErrorCard(service, number, errorMessage) {
@@ -262,6 +281,32 @@ class ServicesManager {
       return card;
     } catch (e) {
       console.error('Failed to create error card:', e);
+      return null;
+    }
+  }
+
+  createBlankCard() {
+    try {
+      const card = document.createElement('div');
+      card.className = 'service-card-harmony';
+      card.style.visibility = 'hidden'; // Hide the card but keep the space
+      card.style.pointerEvents = 'none'; // Disable interactions
+      
+      // Add minimal content to maintain the card structure
+      card.innerHTML = `
+        <div class="service-card-number" style="visibility: hidden;">0</div>
+        <div class="service-card-icon" style="visibility: hidden;">
+          <img src="" alt="" style="display: none;">
+        </div>
+        <h3 class="service-card-title" style="visibility: hidden;">Placeholder</h3>
+        <p class="service-card-desc" style="visibility: hidden;">Placeholder content</p>
+        <div class="service-price" style="visibility: hidden;">Placeholder</div>
+        <div class="btn" style="visibility: hidden;">Placeholder</div>
+      `;
+      
+      return card;
+    } catch (e) {
+      console.error('Failed to create blank card:', e);
       return null;
     }
   }
@@ -303,13 +348,14 @@ class ServicesManager {
         }
         
         // Create the booking button with proper data attributes
-        buttonHTML = `<button class="btn smooth-scroll book-service-btn" 
-          data-service-id="${number}"
-          data-service-name="${this.escapeHtml(service.name)}"
-          data-service-duration="${durationMinutes}"
-          data-service-price="${priceValue}">
-          Book Now
-        </button>`;
+        /*
+        buttonHTML = `<button class=\"btn smooth-scroll book-service-btn\" 
+          data-service-id=\"${number}\"
+          data-service-name=\"${this.escapeHtml(service.name)}\"
+          data-service-duration=\"${durationMinutes}\"
+          data-service-price=\"${priceValue}\">\n          Book Now\n        </button>`;
+        */
+        buttonHTML = '';
       }
 
       // Format price display
@@ -366,7 +412,7 @@ class ServicesManager {
   navigateToBooking(serviceData) {
     try {
       // Your Google Apps Script web app URL
-      const baseUrl = 'https://script.google.com/macros/s/AKfycbwPGmZxp9Q76356DFfhwTE4lppgM1wDvfkijO6X9_KAR1Fn56Mfb-diUB6NHlezWKRsRg/exec';
+      const baseUrl = 'https://script.google.com/macros/s/AKfycbwnzFzanwcgIEuFZ90CHMxOPF5eMzc48elu3EPD5CO5xlr2mm5IAC-71PojsPwcB76E5A/exec';
       
       const url = new URL(baseUrl);
       

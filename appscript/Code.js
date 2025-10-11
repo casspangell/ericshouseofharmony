@@ -290,7 +290,7 @@ function doGet(e) {
         
         <p>Please try again later or contact us directly:</p>
         <p><a href="mailto:info@ericshouseofharmony.com">info@ericshouseofharmony.com</a></p>
-        <p>or call <a href="tel:305-767-3370">305-767-3370</a></p>
+        <p>or call <a href="tel:302-563-0164">302-563-0164</a></p>
         
         <a href="https://www.ericshouseofharmony.com/soundhealing" class="btn">Return to Services</a>
       </body>
@@ -304,6 +304,7 @@ function doGet(e) {
 // Process pending bookings from the sheet
 function processBookings() {
   try {
+    console.log('[processBookings] Called');
     const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = spreadsheet.getSheetByName("Bookings");
     
@@ -337,7 +338,7 @@ function processBookings() {
       try {
         // Check if status is "Booked"
         if (values[i][7] === "Booked") {
-          console.log(`Processing booking in row ${i + 1}`);
+          console.log(`[processBookings] Processing booking in row ${i + 1}`);
           
           const name = values[i][0];
           const email = values[i][1];
@@ -414,7 +415,7 @@ function processBookings() {
           );
           
           const eventId = event.getId();
-          console.log('Calendar event created successfully:', eventId);
+          console.log('[processBookings] Calendar event created successfully:', eventId);
           
           // Now build the cancellation link with the real eventId
           var cancelLink = 'https://script.google.com/macros/s/AKfycbxRvb6jdbBR4yYrmg6NImhIoP3Z2QgZj0VV8urR1l82NBG_1PqMYp6oK_cR8_ScQDtiHw/exec?action=cancel&eventId=' + eventId;
@@ -430,9 +431,17 @@ function processBookings() {
           processedCount++;
           
           console.log(`Processed booking for ${name} - ${service} on availability calendar`);
+          
+          try {
+            console.log('[processBookings] Sending confirmation email to:', email);
+            sendConfirmationEmail(formData, startTime, eventId);
+            console.log('[processBookings] Confirmation email sent successfully');
+          } catch (emailError) {
+            console.error('[processBookings] Error sending confirmation email:', emailError);
+          }
         }
       } catch (rowError) {
-        console.error(`Error processing row ${i + 1}:`, rowError);
+        console.error(`[processBookings] Error processing row ${i + 1}:`, rowError);
         sheet.getRange(i + 1, 8).setValue("Processing Error");
       }
     }
@@ -444,7 +453,7 @@ function processBookings() {
     console.log(`Booking processing complete. Processed: ${processedCount}`);
     
   } catch (error) {
-    console.error('Error in processBookings:', error);
+    console.error('[processBookings] Error:', error);
     throw error;
   }
 }
@@ -571,6 +580,7 @@ function setAvailabilitySlots(data) {
 // Process a booking submission from the web form
 function submitBooking(formData) {
   try {
+    console.log('[submitBooking] Called with:', JSON.stringify(formData));
     console.log('Processing booking submission:', formData);
     
     // Get the active spreadsheet
@@ -636,10 +646,11 @@ function submitBooking(formData) {
     
     // Send confirmation email to customer
     try {
-      sendConfirmationEmail(formData, bookingDate);
-      console.log('Confirmation email sent successfully');
+      console.log('[submitBooking] Sending confirmation email to:', formData.email);
+      sendConfirmationEmail(formData, bookingDate, null); // null event ID since it's not created yet
+      console.log('[submitBooking] Confirmation email sent successfully');
     } catch (emailError) {
-      console.error('Error sending confirmation email:', emailError);
+      console.error('[submitBooking] Error sending confirmation email:', emailError);
       // Don't fail the booking if email fails
     }
     
@@ -664,7 +675,7 @@ function submitBooking(formData) {
     return `Thank you ${formData.name}! Your booking request for "${formData.serviceName}" has been submitted successfully. You will receive a confirmation email shortly.`;
     
   } catch (error) {
-    console.error('Error in submitBooking:', error);
+    console.error('[submitBooking] Error:', error);
     
     // Return a more helpful error message
     if (error.message.includes('appendRow')) {
@@ -678,8 +689,9 @@ function submitBooking(formData) {
 }
 
 // Send confirmation email to customer
-function sendConfirmationEmail(formData, bookingDate) {
+function sendConfirmationEmail(formData, bookingDate, eventId) {
   try {
+    console.log('[sendConfirmationEmail] Called for:', formData.email, 'eventId:', eventId);
     // Format the date and time for display
     const dateOptions = { 
       weekday: 'long', 
@@ -834,10 +846,10 @@ Eric's House of Harmony
       }
     );
     
-    console.log(`Confirmation email sent to ${formData.email}`);
+    console.log('[sendConfirmationEmail] Email sent to:', formData.email);
     
   } catch (error) {
-    console.error('Error sending confirmation email:', error);
+    console.error('[sendConfirmationEmail] Error:', error);
     throw error;
   }
 }
@@ -862,6 +874,7 @@ function formatTimeDisplay(time24h) {
 // Send notification email to admin (Eric)
 function sendAdminNotification(formData, bookingDate) {
   try {
+    console.log('[sendAdminNotification] Called for:', formData.email);
     // Your email address for notifications
     const adminEmail = "info@ericshouseofharmony.com"; // Change this to your email
     
@@ -971,10 +984,10 @@ This booking has been automatically added to your Google Calendar and the custom
       }
     );
     
-    console.log(`Admin notification sent to ${adminEmail}`);
+    console.log('[sendAdminNotification] Admin notification sent to:', adminEmail);
     
   } catch (error) {
-    console.error('Error sending admin notification:', error);
+    console.error('[sendAdminNotification] Error:', error);
     throw error;
   }
 }

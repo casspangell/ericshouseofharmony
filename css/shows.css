@@ -4,6 +4,38 @@
     text-align: center;
 }
 
+/* Video and Waveform Side-by-Side Layout */
+.video-waveform-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.bayard-video-container {
+    flex: 1;
+    max-width: 50%;
+    background-color: #000000;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bayard-video-container video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.video-waveform-wrapper .waveform-main-container {
+    flex: 1;
+    max-width: 50%;
+}
+
 .section-upcoming-shows {
     padding: 40px 0;
     background-color: rgba(250, 250, 250, 0.9);
@@ -87,19 +119,48 @@
 
 /* Media Query for Medium Screens */
 @media (max-width: 768px) {
+    .video-waveform-wrapper {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .bayard-video-container,
+    .video-waveform-wrapper .waveform-main-container {
+        max-width: 100%;
+    }
+    
+    .bayard-video-container {
+        padding: 10px;
+        border-radius: 8px;
+    }
+    
+    .bayard-video-container video {
+        border-radius: 6px;
+    }
+
     .show-container {
         margin-left: 10px;
         margin-right: 10px;
         text-align: center;
     }
 
+    .shows-main-container {
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 15px;
+    }
+
     #shows-list {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px; /* Slightly smaller gap */
+        margin-left: 10px;
+        margin-right: 10px;
+        padding: 10px;
     }
 
     #shows-list div {
         font-size: 14px; /* Reduced font size */
+        padding: 10px;
     }
 
     .heading-title h2 {
@@ -117,6 +178,8 @@
     .pagination-container {
         justify-content: space-between; /* Spread buttons out */
         gap: 4px; /* Smaller gap */
+        margin-left: 10px;
+        margin-right: 10px;
     }
 
     .pagination-container button {
@@ -127,38 +190,63 @@
 
 /* Media Query for Smallest Screens */
 @media (max-width: 480px) {
+    .video-waveform-wrapper {
+        gap: 15px;
+    }
+    
+    .bayard-video-container {
+        padding: 8px;
+        border-radius: 6px;
+    }
+    
+    .bayard-video-container video {
+        border-radius: 6px;
+    }
+
+    .section-upcoming-shows {
+        padding: 20px 0;
+    }
 
     .shows-main-container {
-        background-color: rgba(250, 250, 250, 0.9);
-        padding: 20px;
-        margin-bottom: 20px;
+        background-color: transparent;
+        padding: 10px;
+        margin-bottom: 10px;
         text-align: center;
+        box-shadow: none;
+        margin-left: 0px;
+        margin-right: 0px;
     }
 
     .show-container {
-        margin-left: 10px;
-        margin-right: 10px;
+        margin-left: 5px;
+        margin-right: 5px;
         text-align: center;
     }
 
     #shows-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(2, 1fr); /* Keep two columns on small screens */
+        gap: 8px;
         overflow: hidden;
-        margin-left: 20px;
-        margin-right: 20px;
+        margin-left: 5px;
+        margin-right: 5px;
+        padding: 8px;
+        background-color: transparent;
+        box-shadow: none;
     }
 
     #shows-list div {
-        padding: 10px;
+        padding: 8px;
         text-align: left;
         font-size: 12px;
         box-sizing: border-box;
         overflow: hidden;
+        background-color: white;
+        border-radius: 3px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
     .heading-title h2 {
-        font-size: 22px;
+        font-size: 20px;
     }
 
     .heading-title p {
@@ -173,12 +261,17 @@
     .pagination-container {
         justify-content: center;
         gap: 2px;
-        margin-left: 20px;
-        margin-right: 20px;
+        margin-left: 5px;
+        margin-right: 5px;
     }
 
     .pagination-container button {
         padding: 6px 10px;
         font-size: 12px;
+    }
+
+    .controls-buttons-container {
+        margin-top: 20px;
+        margin-bottom: 10px;
     }
 }

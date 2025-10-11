@@ -7,14 +7,14 @@
 
 @font-face {
     font-family: 'Malkissat';
-url('/fonts/malkissat.ttf') format('truetype')
-font-weight: normal;
+    src: url('/fonts/malkissat.ttf') format('truetype');
+    font-weight: normal;
     font-style: normal;
 }
 
 @font-face {
     font-family: 'EagleHorizonP';
-url('/fonts/EagleHorizonP.ttf') format('truetype');
+    src: url('/fonts/EagleHorizonP.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
@@ -171,17 +171,27 @@ url('/fonts/EagleHorizonP.ttf') format('truetype');
     gap: 5px;
     position: absolute;
     right: 50px;
+    z-index: 2000;
 }
 
 .hamburger-menu span {
     width: 25px;
     height: 3px;
-    background: white;
+    background: white !important;
     border-radius: 2px;
 }
 
 /* Responsive Styles */
 @media (max-width: 768px) {
+    .main-header {
+        z-index: 1000 !important;
+    }
+    .navigation-menu {
+        z-index: 1001 !important;
+    }
+    .hamburger-menu {
+        z-index: 2000 !important;
+    }
 
     .navigation-menu {
         display: none;
@@ -216,6 +226,19 @@ url('/fonts/EagleHorizonP.ttf') format('truetype');
         position: relative;
         box-shadow: none;
     }
+    .main-header {
+        height: 50px;
+        padding: 0 10px;
+    }
+    .main-header.scrolled {
+        height: 40px;
+    }
+    .website-name {
+        font-size: 1.5rem;
+    }
+    .main-header.scrolled .website-name {
+        font-size: 0.75rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -233,5 +256,34 @@ url('/fonts/EagleHorizonP.ttf') format('truetype');
 
     .main-header.scrolled {
         height: 40px;
+    }
+}
+
+/* Landscape orientation for small devices (667px and smaller) */
+@media (max-width: 667px) and (orientation: landscape) {
+    .website-name {
+        font-size: 1.5rem;
+    }
+
+    .main-header.scrolled .website-name {
+        font-size: .75rem;
+    }
+
+    .main-header {
+        height: 50px;
+    }
+
+    .main-header.scrolled {
+        height: 40px;
+    }
+
+    .navigation-menu ul li a {
+        font-size: 1.2rem;
+        padding: 2px 8px;
+    }
+
+    .main-header.scrolled .navigation-menu ul li a {
+        font-size: 1.1rem;
+        padding: 1px 6px;
     }
 }

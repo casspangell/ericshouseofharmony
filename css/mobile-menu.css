@@ -1,0 +1,176 @@
+/* Mobile Menu Styles */
+
+/* Mobile Menu Toggle Button */
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 3000;
+    cursor: pointer;
+    gap: 5px;
+  }
+  
+  .mobile-menu-toggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #222;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+}
+
+/* Mobile Overlay Menu */
+@media (max-width: 768px) {
+  .mobile-overlay-menu {
+    display: none;
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background: rgba(0,51,102,0.96);
+    z-index: 2999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.3s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .mobile-overlay-menu.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  
+  .mobile-overlay-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+  }
+  
+  .mobile-overlay-menu ul li {
+    margin: 24px 0;
+  }
+  
+  .mobile-overlay-menu ul li a {
+    color: #fff;
+    font-size: 2rem;
+    text-decoration: none;
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  
+  .mobile-overlay-menu ul li a:hover {
+    color: #00c5d7;
+  }
+  
+  .mobile-overlay-menu ul ul {
+    margin-top: 10px;
+  }
+  
+  .mobile-overlay-menu ul ul li a {
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+}
+
+/* Mobile Menu Close Button */
+@media (max-width: 768px) {
+  .mobile-menu-close {
+    display: none !important;
+  }
+}
+
+/* Hide Desktop Navigation on Mobile */
+@media (max-width: 768px) {
+  .main-header .navigation-menu {
+    display: none !important;
+  }
+}
+
+/* Scrolled Header Mobile Menu Adjustments */
+@media (max-width: 768px) {
+  body .main-header.scrolled ~ .mobile-menu-toggle,
+  .main-header.scrolled .mobile-menu-toggle,
+  .main-header.scrolled + .mobile-menu-toggle,
+  .main-header.scrolled ~ .mobile-menu-toggle {
+    top: 6px !important;
+    right: 10px !important;
+    width: 36px !important;
+    height: 36px !important;
+    transition: all 0.3s !important;
+  }
+  
+  body .main-header.scrolled ~ .mobile-menu-toggle span,
+  .main-header.scrolled .mobile-menu-toggle span,
+  .main-header.scrolled + .mobile-menu-toggle span,
+  .main-header.scrolled ~ .mobile-menu-toggle span {
+    width: 22px !important;
+    height: 2px !important;
+  }
+}
+
+/* Hide Mobile Menu on Desktop */
+@media (min-width: 769px) {
+  .mobile-menu-toggle, 
+  .mobile-overlay-menu {
+    display: none !important;
+  }
+}
+
+/* Ultra-mobile responsive design for 320px screens */
+@media (max-width: 320px) {
+  .mobile-menu-toggle {
+    width: 36px !important;
+    height: 36px !important;
+    top: 12px !important;
+    right: 12px !important;
+  }
+  
+  .mobile-menu-toggle span {
+    width: 24px !important;
+    height: 2px !important;
+  }
+  
+  .mobile-overlay-menu ul li a {
+    font-size: 1.6rem !important;
+  }
+  
+  .mobile-overlay-menu ul ul li a {
+    font-size: 1.1rem !important;
+  }
+}
+
+/* Mobile menu improvements for 768px and below */
+@media (max-width: 768px) {
+  .main-header.scrolled {
+    padding: 4px 0 !important;
+    transition: padding 0.3s;
+  }
+  
+  .main-header.scrolled .website-name {
+    font-size: 1.1rem !important;
+    padding: 2px 0 !important;
+  }
+  
+  .mobile-menu-toggle {
+    top: 6px !important;
+    right: 10px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+} 

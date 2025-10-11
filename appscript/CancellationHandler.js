@@ -1,7 +1,7 @@
 // Handle cancellation requests
 function handleCancellation(params) {
   try {
-    console.log('Handling cancellation request:', params);
+    console.log('[handleCancellation] Called with params:', JSON.stringify(params));
     
     // Get the event ID from the parameters
     const eventId = params.eventId;
@@ -19,13 +19,41 @@ function handleCancellation(params) {
     let event;
     try {
       event = calendar.getEventById(eventId);
+      console.log('[handleCancellation] Event found:', event ? event.getTitle() : 'null');
     } catch (e) {
-      console.error('Error retrieving event:', e);
+      console.error('[handleCancellation] Error retrieving event:', e);
       throw new Error('Event not found or access denied');
     }
     
     if (!event) {
+      console.error('[handleCancellation] Event not found for eventId:', eventId);
       throw new Error('Event not found');
+    }
+    
+    // Extract service data from event
+    let serviceData = null;
+    try {
+      const title = event.getTitle();
+      const description = event.getDescription();
+      // Example: "Booked - John Doe (Voice as Medicine)"
+      const match = title.match(/\(([^)]+)\)$/);
+      const serviceName = match ? match[1] : '';
+      // Try to extract duration and price from description
+      let duration = 60, price = 0;
+      const durationMatch = description.match(/Duration: (\d+) minutes/);
+      if (durationMatch) duration = parseInt(durationMatch[1]);
+      const priceMatch = description.match(/Price: \$([\d.]+)/);
+      if (priceMatch) price = parseFloat(priceMatch[1]);
+      serviceData = {
+        serviceId: null, // No ID available
+        serviceName,
+        serviceDuration: duration,
+        servicePrice: price
+      };
+      console.log('[handleCancellation] Extracted serviceData:', JSON.stringify(serviceData));
+    } catch (e) {
+      console.error('[handleCancellation] Error extracting service data:', e);
+      serviceData = null;
     }
     
     // Get event details for confirmation
@@ -36,79 +64,20 @@ function handleCancellation(params) {
     
     // Delete the event
     event.deleteEvent();
+    console.log('[handleCancellation] Event deleted:', eventId);
     
     // Update the booking sheet if needed
     updateBookingSheet(eventId);
     
-    // Return a confirmation page
-    return HtmlService.createHtmlOutput(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <title>Booking Cancelled</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <style>
-          body {
-            font-family: Arial, sans-serif;
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 20px;
-            text-align: center;
-          }
-          .confirmation {
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            color: #721c24;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 30px 0;
-          }
-          .details {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            padding: 15px;
-            border-radius: 8px;
-            margin: 20px 0;
-            text-align: left;
-          }
-          h1 {
-            color: #4285f4;
-          }
-          .btn {
-            display: inline-block;
-            background-color: #4285f4;
-            color: white;
-            padding: 10px 20px;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-top: 20px;
-          }
-        </style>
-      </head>
-      <body>
-        <h1>Booking Cancelled</h1>
-        
-        <div class="confirmation">
-          <h2>Your appointment has been successfully cancelled</h2>
-        </div>
-        
-        <div class="details">
-          <p><strong>Appointment:</strong> ${eventTitle}</p>
-          <p><strong>Date:</strong> ${eventDate}</p>
-          <p><strong>Time:</strong> ${eventTime}</p>
-        </div>
-        
-        <p>Thank you for letting us know. If you'd like to book another appointment, please visit our services page.</p>
-        
-        <a href="https://www.ericshouseofharmony.com/soundhealing" class="btn">Return to Services</a>
-      </body>
-      </html>
-    `)
-    .setTitle('Booking Cancelled')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
-    
+    // Return the booking form with serviceData if available
+    const template = HtmlService.createTemplateFromFile('BookingForm');
+    template.serviceData = serviceData;
+    console.log('[handleCancellation] Rendering BookingForm with serviceData:', JSON.stringify(serviceData));
+    return template.evaluate()
+      .setTitle('Booking Cancelled')
+      .addMetaTag('viewport', 'width=device-width, initial-scale=1');
   } catch (error) {
-    console.error('Error handling cancellation:', error);
+    console.error('[handleCancellation] Error:', error);
     
     // Return an error page
     return HtmlService.createHtmlOutput(`
