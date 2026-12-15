@@ -102,6 +102,23 @@
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
+.video-thumbnail.video-embed {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.video-thumbnail.video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
 /* Desktop specific improvements */
 @media (min-width: 1024px) {
     .main-info {
@@ -166,6 +183,10 @@
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
     }
 
+    .video-thumbnail.video-embed {
+        border-radius: 8px;
+    }
+
 }
 
 /* Large desktop layout - 1440px and larger */
@@ -196,7 +217,8 @@
         gap: 15px;
     }
     
-    .video-thumbnail video {
+    .video-thumbnail video,
+    .video-thumbnail.video-embed {
         border-radius: 6px;
     }
 }
@@ -238,7 +260,8 @@
         width: 100%;
     }
     
-    .video-thumbnail video {
+    .video-thumbnail video,
+    .video-thumbnail.video-embed {
         width: 100%;
         border-radius: 6px;
     }
